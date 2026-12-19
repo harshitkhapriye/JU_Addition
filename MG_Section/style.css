@@ -1,0 +1,245 @@
+/* =========================================================
+   MG Jewellers — theme
+   Colours badalne hon to sirf :root ke variables badlo.
+   ========================================================= */
+:root {
+  --mg-gold-1: #B8912B;            /* dark gold */
+  --mg-gold-2: #D4AF37;            /* main gold */
+  --mg-gold-2-rgb: 212, 175, 55;
+  --mg-gold-3: #E8CF7A;            /* light gold */
+  --mg-navy: #1B2A41;
+  --mg-muted: #6B7280;
+  --mg-ivory: #FBF7EF;
+  --mg-line: #ECE3CF;
+  --mg-white: #FFFFFF;
+
+  --mg-display: "Cormorant Garamond", Georgia, serif;
+  --mg-body: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --mg-nav-h: 76px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--mg-body);
+  color: var(--mg-navy);
+  background: #EFEAE0;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; }
+:focus-visible { outline: 2px solid var(--mg-gold-2); outline-offset: 2px; }
+
+/* Mobile frame — desktop par beech mein */
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--mg-white);
+  padding-bottom: calc(var(--mg-nav-h) + 16px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- Icons ---------- */
+.mg-icon-btn {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: var(--mg-navy);
+}
+.mg-icon-btn svg {
+  width: 24px; height: 24px;
+  fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.mg-icon-btn--sm { width: 34px; height: 34px; }
+.mg-icon-btn:active { background: var(--mg-ivory); }
+
+/* ---------- Header ---------- */
+.mg-header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+  background: var(--mg-white);
+  border-bottom: 1px solid var(--mg-line);
+}
+.mg-header__left, .mg-header__right { display: flex; align-items: center; gap: 4px; }
+.mg-logo {
+  margin-left: 6px;
+  font-family: var(--mg-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--mg-gold-1);
+}
+
+/* ---------- Search ---------- */
+.mg-main { padding: 0 16px; }
+.mg-search {
+  display: flex; align-items: center; gap: 4px;
+  height: 50px;
+  margin-top: 12px;
+  padding: 0 8px 0 16px;
+  border: 1px solid rgba(var(--mg-gold-2-rgb), .45);
+  border-radius: 25px;
+  background: var(--mg-ivory);
+}
+.mg-search__icon {
+  width: 22px; height: 22px; flex: none;
+  fill: none; stroke: var(--mg-gold-1); stroke-width: 1.6; stroke-linecap: round;
+}
+.mg-search input {
+  flex: 1; min-width: 0;
+  border: 0; outline: 0;
+  font: inherit; font-size: 15px;
+  padding: 0 8px;
+  color: var(--mg-navy);
+  background: transparent;
+}
+.mg-search input::placeholder { color: var(--mg-muted); }
+
+/* ---------- Dots ---------- */
+.mg-dots { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+.mg-dots button {
+  width: 8px; height: 8px; border-radius: 4px;
+  background: var(--mg-line);
+  transition: width .25s, background .25s;
+}
+.mg-dots button.is-active { width: 20px; background: var(--mg-gold-2); }
+
+/* ---------- Shop by Gender ---------- */
+.sbg { padding: 30px 0 8px; }
+.sbg__head { text-align: center; }
+.sbg__title {
+  font-family: var(--mg-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--mg-navy);
+}
+.sbg__sub {
+  margin: 6px auto 0;
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--mg-muted);
+}
+.sbg__flourish {
+  display: flex; align-items: center; gap: 10px;
+  max-width: 260px;
+  margin: 16px auto 20px;
+}
+.sbg__flourish span {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--mg-gold-2));
+}
+.sbg__flourish span:last-child {
+  background: linear-gradient(90deg, var(--mg-gold-2), transparent);
+}
+.sbg__flourish svg {
+  width: 56px; height: 14px;
+  fill: none; stroke: var(--mg-gold-2); stroke-width: 1.5; stroke-linecap: round;
+}
+
+.sbg__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.sbg-card {
+  display: flex; flex-direction: column;
+  border: 1px solid rgba(var(--mg-gold-2-rgb), .35);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--mg-ivory);
+  transition: border-color .25s, box-shadow .25s;
+}
+.sbg-card:hover {
+  border-color: var(--mg-gold-2);
+  box-shadow: 0 6px 18px rgba(var(--mg-gold-2-rgb), .18);
+}
+.sbg-card--wide { grid-column: 1 / -1; }
+
+.sbg-card__img {
+  aspect-ratio: 6 / 7;
+  overflow: hidden;
+  background: rgba(var(--mg-gold-2-rgb), .12);
+  border-bottom: 2px solid var(--mg-gold-2);
+}
+.sbg-card--wide .sbg-card__img { aspect-ratio: 16 / 9; }
+.sbg-card__img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.sbg-card:hover .sbg-card__img img { transform: scale(1.04); }
+.sbg-card__img img.sbg-img-fallback { visibility: hidden; }
+
+.sbg-card__foot {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 14px 16px 18px;
+}
+.sbg-card__name {
+  font-family: var(--mg-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mg-navy);
+}
+.sbg-card__link {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500;
+}
+.sbg-card__link svg {
+  width: 22px; height: 22px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--mg-gold-2);
+  fill: none; stroke: var(--mg-white); stroke-width: 2.4;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .25s;
+}
+.sbg-card:hover .sbg-card__link svg { transform: translateX(3px); }
+
+/* ---------- Bottom nav ---------- */
+.mg-nav {
+  position: fixed; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  z-index: 20;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--mg-white);
+  border-top: 1px solid var(--mg-line);
+}
+.mg-nav__item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px;
+  height: 60px;
+  border-radius: 12px;
+  color: var(--mg-muted);
+  font-size: 11.5px;
+  transition: background .2s, color .2s;
+}
+.mg-nav__item svg {
+  width: 24px; height: 24px;
+  fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.mg-nav__item.is-active {
+  background: var(--mg-navy);
+  color: var(--mg-gold-3);
+}
+
+/* ---------- Chhota phone ---------- */
+@media (max-width: 359px) {
+  .sbg-card__foot { padding: 12px 10px 14px 12px; }
+  .sbg-card__name { font-size: 21px; }
+  .sbg-card__link { font-size: 12px; }
+  .mg-nav__item { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

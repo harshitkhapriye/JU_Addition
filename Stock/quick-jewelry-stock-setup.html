@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quick Stock Setup | Just Udhari</title>
+<title>Quick Stock Add | Just Udhari</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -13,13 +13,13 @@
   /* ================= JU THEME ================= */
   :root {
     color-scheme: light;
-    --bg: #f5f6fa; --card: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #e7e9f0;
-    --orange: #f26b1d; --orange-2: #ff8a3d; --orange-soft: #fff1e8;
-    --navy: #1e2a3b; --green: #16a34a; --green-soft: #e9f8ef;
+    --bg: #f5f6fa; --card: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #ebedf3;
+    --orange: #f26b1d; --orange-2: #ff8a3d; --orange-soft: #fff1e8; --peach: #fff6f1;
+    --navy: #1e2a3b; --green: #16a34a; --green-soft: #e9f8ef; --red: #e53935; --red-soft: #fdecec;
     --gold: #e9a512; --silver: #8a94a6; --artificial: #d6457a; --stone: #1aa391; --franchise: #7c5cff;
-    --ju-bar: linear-gradient(90deg, #f7a28f, #f26b5b);      /* JU card top line */
-    --ju-head: linear-gradient(180deg, #fff2ec 0%, #ffffff 85%); /* JU card header */
-    --tile: #fbf5f2;
+    --ju-bar: linear-gradient(90deg, #f7a28f, #f26b5b);
+    --ju-head: linear-gradient(180deg, #fff2ec 0%, #ffffff 90%);
+    --tree: #f3c6ad;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -27,175 +27,131 @@
   *, *::before, *::after { box-sizing: inherit; }
   html { scroll-padding-top: env(safe-area-inset-top, 0px); }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: "Quicksand", "Nunito", "Segoe UI", system-ui, sans-serif; font-weight: 600; }
-  button, input, select, textarea { font-family: inherit; }
+  button, input, select { font-family: inherit; }
   button { cursor: pointer; }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--orange-2); outline-offset: 2px; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--orange-2); outline-offset: 2px; }
   svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   .topbar { display: flex; align-items: center; gap: 10px; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 20px; }
   .logo { background: var(--orange); color: #fff; font-weight: 700; width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; font-size: 17px; }
   .brand { color: var(--orange); font-weight: 700; font-size: 14px; }
+  .page { max-width: 1240px; margin: 0 auto; padding: 14px 20px 30px; }
 
-  .page { max-width: 1200px; margin: 0 auto; padding: 18px 20px 30px; }
-  .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-  .page-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 26px; font-weight: 700; color: var(--navy); }
-  .page-title em { font-style: normal; color: var(--orange); }
-  .head-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .pill-btn { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 8px 18px; font-size: 14px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; text-decoration: none; border: 1.5px solid var(--line); background: var(--card); color: var(--navy); }
-  .pill-btn.navy { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(30,42,59,.25); }
-  .pill-btn.outline { color: #3b5bdb; border-color: #c9d4ff; }
-  .home { color: var(--navy); display: grid; place-items: center; }
-  .page-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
-  .crumb { background: linear-gradient(90deg, var(--orange), var(--orange-2)); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  /* Header card */
+  .head { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; background: var(--ju-head); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+  .head::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--ju-bar); }
+  .head-ico { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--orange-2)); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 14px rgba(242,107,29,.3); flex: none; }
+  .head-ico svg.i { width: 24px; height: 24px; }
+  .head h1 { margin: 0; font-size: 22px; color: var(--navy); }
+  .head h1 em { font-style: normal; color: var(--orange); }
+  .head p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .head-right { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .search { width: 260px; padding: 9px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 600; color: var(--text); }
+  .search:focus { outline: none; border-color: var(--orange); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 12px; padding: 11px 18px; font-size: 15px; font-weight: 700; border: 1.5px solid transparent; transition: transform .1s; white-space: nowrap; }
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; border: 1.5px solid transparent; white-space: nowrap; transition: transform .1s; }
   .btn:active { transform: scale(.97); }
-  .btn-primary { background: linear-gradient(90deg, var(--orange), var(--orange-2)); color: #fff; }
-  .btn-light { background: var(--card); color: var(--text); border-color: var(--line); }
+  .btn svg.i { width: 15px; height: 15px; stroke-width: 2.4; }
+  .btn-primary { background: linear-gradient(90deg, var(--orange), var(--orange-2)); color: #fff; box-shadow: 0 4px 12px rgba(242,107,29,.25); }
+  .btn-light { background: #fff; color: var(--text); border-color: var(--line); }
   .btn-light:hover { border-color: var(--orange-2); }
-  .btn[disabled] { opacity: .5; cursor: not-allowed; }
-  .link-btn { background: none; border: 0; color: var(--orange); font-size: 14px; font-weight: 700; padding: 0; white-space: nowrap; }
+  .btn-add { background: #fff; color: var(--orange); border: 1.5px solid #f8cdb5; padding: 5px 12px; font-size: 13px; border-radius: 9px; }
+  .btn-add:hover { background: var(--orange-soft); border-color: var(--orange); }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; box-shadow: none; }
+  .chev { width: 30px; height: 30px; border: 0; background: none; color: var(--muted); border-radius: 8px; display: grid; place-items: center; padding: 0; }
+  .chev:hover { background: var(--orange-soft); color: var(--orange); }
+  .chev svg.i { transition: transform .2s; }
+  .open > .row-line .chev svg.i { transform: rotate(180deg); }
 
-  /* Top strip */
-  .strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-  .search { flex: 1; min-width: 220px; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 15px; font-weight: 600; color: var(--text); }
-  .search:focus { border-color: var(--orange); outline: none; }
-  .stats { font-size: 13.5px; color: var(--muted); }
-  .stats b { color: var(--text); }
+  /* Main card */
+  .tree { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: 0 6px 18px rgba(242,107,29,.05); }
+  .tree::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--ju-bar); }
 
-  /* Step boxes */
-  .box { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 16px 16px; box-shadow: 0 6px 18px rgba(242,107,29,.05); }
-  .box::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--ju-bar); }
-  .step-title { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--navy); margin: 0 0 12px; }
-  .step-no { width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(135deg, var(--orange), var(--orange-2)); color: #fff; display: grid; place-items: center; font-size: 13px; flex: none; box-shadow: 0 4px 10px rgba(242,107,29,.3); }
-  .step-title .hint { text-transform: none; letter-spacing: 0; }
-  .step-title .hint { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
+  /* Rows (metal / type / group) */
+  .node { margin-top: 8px; }
+  .node:first-child { margin-top: 4px; }
+  .row-line { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px 8px 12px; background: #fff; cursor: pointer; }
+  .row-line:hover { border-color: #f8cdb5; }
+  .metal > .row-line { background: var(--ju-head); padding: 10px 12px 10px 14px; }
+  .metal.open > .row-line { border-color: #f8cdb5; }
+  .type > .row-line, .group > .row-line { background: #fcfcfe; }
+  .type.open > .row-line, .group.open > .row-line { background: var(--peach); border-color: #f8d9c7; }
+  .row-name { font-size: 15px; font-weight: 700; color: var(--navy); min-width: 170px; }
+  .metal > .row-line .row-name { font-size: 17px; min-width: 110px; }
+  .row-count { font-size: 13px; color: var(--muted); }
+  .row-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .stock-pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); white-space: nowrap; }
+  .sel-pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--orange); color: #fff; }
 
-  .mico { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--c) 15%, white); color: var(--c); }
-  .mico.lg { width: 46px; height: 46px; border-radius: 13px; background: #fff; box-shadow: 0 4px 12px rgba(30,42,59,.1); }
-  .mico.lg svg.i { width: 24px; height: 24px; }
+  /* Icons */
+  .m-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--c); box-shadow: 0 3px 10px rgba(30,42,59,.12); flex: none; }
+  .m-ico svg.i { width: 22px; height: 22px; }
+  .t-ico { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, white); color: var(--c); flex: none; }
+  .t-ico svg.i { width: 17px; height: 17px; }
 
-  /* Step 1: material (JU dashboard card style) */
-  .mats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
-  .mat { position: relative; overflow: hidden; text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 0; color: var(--text); box-shadow: 0 6px 18px rgba(242,107,29,.06); transition: box-shadow .15s, border-color .15s; }
-  .mat::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--ju-bar); }
-  .mats.has-active .mat:not(.active) { transform: scale(.97); }
-  .mats.has-active .mat:not(.active):hover { opacity: .85; filter: none; }
-  .mat { transition: opacity .2s, filter .2s, transform .2s, box-shadow .2s, border-color .2s; }
-  .mat:hover { border-color: var(--orange-2); }
-  .mat.active { transform: translateY(-3px); }
-  .mat.active .mat-top { background: linear-gradient(180deg, #ffe3d6 0%, #fff6f1 100%); }
-  .mat.active::after { content: "✓ Active"; position: absolute; top: 10px; right: 10px; background: var(--navy); color: #fff; font-size: 10.5px; letter-spacing: .4px; padding: 2px 8px; border-radius: 999px; }
-  .mat.active { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(242,107,29,.18), 0 8px 20px rgba(242,107,29,.12); }
-  .mat-top { display: flex; align-items: center; gap: 12px; padding: 16px 14px 12px; background: var(--ju-head); }
-  .mat-ico { width: 46px; height: 46px; border-radius: 13px; background: #fff; display: grid; place-items: center; color: var(--c); box-shadow: 0 4px 12px rgba(30,42,59,.1); flex: none; }
-  .mat-ico svg.i { width: 24px; height: 24px; }
-  .mat b { display: block; font-size: 16px; letter-spacing: .8px; text-transform: uppercase; color: var(--navy); }
-  .mat span.sub { font-size: 12px; color: var(--muted); }
-  .mat-ico { position: relative; }
-  .mat .sel-badge { position: absolute; top: -7px; right: -9px; background: var(--orange); color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 6px; border: 2px solid #fff; }
-  .mat-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 12px 12px; }
-  .mat-stats div { background: var(--tile); border-radius: 10px; padding: 7px 4px; text-align: center; }
-  .mat-stats small { display: block; font-size: 10px; letter-spacing: .8px; color: var(--muted); }
-  .mat-stats strong { font-size: 15px; color: var(--navy); }
-  .mat-stats .rdy strong { color: var(--orange); }
+  /* Checkbox */
+  .cb { width: 20px; height: 20px; border-radius: 6px; border: 2px solid #cfd4de; background: #fff; display: grid; place-items: center; padding: 0; color: #fff; flex: none; }
+  .cb svg.i { width: 13px; height: 13px; stroke-width: 3.2; opacity: 0; }
+  .cb.on { background: var(--orange); border-color: var(--orange); }
+  .cb.on svg.i { opacity: 1; }
+  .cb.part { background: var(--orange-soft); border-color: var(--orange); }
+  .cb.part svg.i { display: none; }
+  .cb.part::after { content: ""; width: 9px; height: 2.5px; border-radius: 2px; background: var(--orange); }
 
-  /* Step 2 + 3 */
-  .work { display: grid; grid-template-columns: 300px 1fr; gap: 14px; align-items: start; }
-  .types { display: grid; gap: 6px; }
-  .type { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 9px 10px; color: var(--text); font-size: 15px; font-weight: 700; }
-  .type:hover { border-color: var(--orange-2); }
-  .type.active { border-color: var(--orange); background: var(--orange-soft); box-shadow: inset 4px 0 0 var(--orange); }
-  .type .cnt { margin-left: auto; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--bg); color: var(--muted); white-space: nowrap; }
-  .type .cnt.on { background: var(--orange); color: #fff; }
-  .type .cnt.done { background: var(--green-soft); color: var(--green); }
-  .add-type { border: 2px dashed var(--orange-2); color: var(--orange); justify-content: center; background: none; text-transform: uppercase; letter-spacing: .5px; font-size: 13px; }
+  /* Tree connectors */
+  .kids { display: none; position: relative; margin-left: 26px; padding-left: 22px; border-left: 1.5px dashed var(--tree); }
+  .open > .kids { display: block; }
+  .kids > .node { position: relative; }
+  .kids > .node::before { content: ""; position: absolute; left: -22px; top: 22px; width: 18px; border-top: 1.5px dashed var(--tree); }
 
-  .items-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: -4px -16px 12px; padding: 12px 16px; background: var(--ju-head); border-bottom: 1px solid #f6e4dc; }
-  .items-head h3 { margin: 0; font-size: 16px; text-transform: uppercase; letter-spacing: .6px; color: var(--navy); }
-  .items-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
-  .head-actions { margin-left: auto; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-  .prefix { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
-  .prefix input { width: 72px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 9px; text-transform: uppercase; text-align: center; font-weight: 700; font-size: 13px; color: var(--text); }
-  .toggle-line { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; }
-  .toggle-line input { accent-color: var(--orange); width: 16px; height: 16px; }
-
-  .new-item { display: flex; gap: 8px; margin-bottom: 10px; }
-  .new-item input { flex: 1; padding: 11px 14px; border: 1.5px dashed var(--orange-2); border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--text); }
-  .new-item input:focus { outline: none; border-style: solid; border-color: var(--orange); }
-
-  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
-  .row { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 11px 12px; color: var(--text); width: 100%; }
-  .row:hover { border-color: var(--orange-2); }
-  .row.on { border-color: var(--orange); background: #fffaf6; }
-  .row.done { background: var(--bg); cursor: default; }
-  .row.done:hover { border-color: var(--line); }
-  .box-check { width: 24px; height: 24px; border-radius: 7px; border: 2px solid #cfd4de; display: grid; place-items: center; flex: none; color: #fff; }
-  .box-check svg.i { width: 14px; height: 14px; stroke-width: 3; opacity: 0; }
-  .row.on .box-check { background: var(--orange); border-color: var(--orange); }
-  .row.on .box-check svg.i { opacity: 1; }
-  .row.done .box-check { background: var(--green); border-color: var(--green); }
-  .row.done .box-check svg.i { opacity: 1; }
-  .row-name { font-size: 15px; font-weight: 700; line-height: 1.25; }
-  .row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .row.done .row-sub { color: var(--green); }
-  .empty { text-align: center; color: var(--muted); padding: 40px 0; grid-column: 1 / -1; }
-
-  /* Bottom bar */
-  .bar { position: sticky; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); margin-top: 18px; background: var(--navy); color: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(30,42,59,.25); padding: 12px 14px 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; z-index: 10; }
-  .bar-text { font-size: 15px; }
-  .bar-text b { font-size: 20px; color: var(--orange-2); margin-right: 4px; }
-  .bar-actions { display: flex; gap: 8px; align-items: center; }
-  .bar .btn-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
-  .bar .btn { border-radius: 999px; }
-  .bar .link-btn { color: #cbd5e1; }
-
-  /* ===== LIST PAGE ===== */
-  .view { display: none; }
-  .view.show { display: block; }
-  .l-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 14px; }
-  .l-card { position: relative; overflow: hidden; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 12px 12px; text-align: left; color: var(--text); display: flex; align-items: center; gap: 10px; }
-  .l-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--ju-bar); }
-  .l-card.active { border-color: var(--orange); background: var(--orange-soft); }
-  .l-card small { display: block; font-size: 10.5px; letter-spacing: .7px; color: var(--muted); text-transform: uppercase; }
-  .l-card b { font-size: 20px; color: var(--navy); }
-  .l-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-  .table-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; min-width: 760px; }
-  th { background: #e8eaf8; color: var(--navy); font-size: 13.5px; text-align: left; padding: 12px; white-space: nowrap; }
-  td { padding: 11px 12px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
+  /* Items table */
+  .items { border: 1px solid #f8d9c7; border-top: 0; border-radius: 0 0 12px 12px; margin-top: -6px; padding-top: 6px; overflow-x: auto; background: #fff; }
+  .group.open > .row-line { border-radius: 12px 12px 0 0; }
+  table { width: 100%; border-collapse: collapse; min-width: 820px; }
+  th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 700; padding: 8px 10px; background: #fbf7f5; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 8px 10px; font-size: 13.5px; border-bottom: 1px solid #f3f4f7; white-space: nowrap; }
   tr:last-child td { border-bottom: 0; }
-  tr.new-row td { background: #fffaf6; }
-  .td-item { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-  .tag-pill { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-  .tag-pill.new { background: var(--orange-soft); color: var(--orange); }
-  .tag-pill.old { background: var(--green-soft); color: var(--green); }
-  .tag-pill.grey { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
-  @media (max-width: 1000px) { .l-cards { grid-template-columns: repeat(3, 1fr); } }
+  tbody tr:hover td { background: #fffaf6; }
+  tbody tr.on td { background: #fff4ec; }
+  .td-name { font-weight: 700; color: var(--navy); }
+  .sku { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--muted); }
+  .status { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .status.in { background: var(--green-soft); color: var(--green); }
+  .status.out { background: var(--red-soft); color: var(--red); }
+  .act { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: #fff; display: inline-grid; place-items: center; padding: 0; margin-right: 6px; color: var(--orange); }
+  .act.del { color: var(--red); }
+  .act:hover { border-color: currentColor; }
+  .act svg.i { width: 15px; height: 15px; }
+  .no-items { padding: 16px; text-align: center; color: var(--muted); font-size: 13.5px; }
 
-  /* SweetAlert JU look */
-  .swal2-title { font-size: 21px !important; color: var(--text) !important; font-weight: 700 !important; }
+  /* Footer */
+  .foot { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); margin-top: 12px; display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; box-shadow: 0 8px 24px rgba(30,42,59,.1); z-index: 5; }
+  .foot-text { font-size: 14px; color: var(--muted); }
+  .foot-text b { color: var(--orange); font-size: 16px; }
+  .foot .btns { margin-left: auto; display: flex; gap: 8px; }
+  .empty { padding: 30px; text-align: center; color: var(--muted); }
+
+  /* SweetAlert JU */
+  .swal2-title { font-size: 20px !important; color: var(--navy) !important; font-weight: 700 !important; }
   .swal2-popup { font-family: "Quicksand", "Segoe UI", sans-serif !important; border-radius: 18px !important; }
-  .swal2-styled.swal2-confirm { background: linear-gradient(90deg, var(--orange), var(--orange-2)) !important; border-radius: 12px !important; font-weight: 700 !important; }
-  .swal2-styled.swal2-cancel { background: var(--bg) !important; color: var(--text) !important; border: 1.5px solid var(--line) !important; border-radius: 12px !important; font-weight: 700 !important; }
-  .sw-form { display: grid; gap: 12px; text-align: left; }
-  .sw-form label { display: grid; gap: 5px; font-size: 13px; color: var(--muted); font-weight: 700; }
-  .sw-form input, .sw-form select, .sw-form textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 14.5px; font-weight: 600; color: var(--text); background: var(--bg); }
-  .sw-note { font-size: 12.5px; color: var(--muted); background: var(--bg); border-radius: 10px; padding: 8px 10px; }
-  .sw-sum { display: grid; gap: 6px; text-align: left; font-size: 14px; background: var(--bg); border-radius: 12px; padding: 12px 14px; max-height: 300px; overflow: auto; }
-  .sw-sum div { display: flex; justify-content: space-between; gap: 10px; }
-  .sw-sum .grp { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  .swal2-styled.swal2-confirm { background: linear-gradient(90deg, var(--orange), var(--orange-2)) !important; border-radius: 10px !important; font-weight: 700 !important; }
+  .swal2-styled.swal2-cancel { background: var(--bg) !important; color: var(--text) !important; border: 1.5px solid var(--line) !important; border-radius: 10px !important; font-weight: 700 !important; }
+  .sw-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+  .sw-form .full { grid-column: 1 / -1; }
+  .sw-form label { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .sw-form input, .sw-form select { width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--text); background: var(--bg); }
+  .sw-sum { display: grid; gap: 6px; text-align: left; font-size: 14px; background: var(--bg); border-radius: 12px; padding: 12px 14px; }
+  .sw-sum div { display: flex; justify-content: space-between; }
 
-  @media (max-width: 1100px) { .mats { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 900px) {
-    .mats { grid-template-columns: repeat(2, 1fr); }
-    .work { grid-template-columns: 1fr; }
-    .types { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-  }
-  @media (max-width: 560px) {
-    .page-title { font-size: 20px; }
-    .bar-actions { width: 100%; }
-    .bar-actions .btn-primary { flex: 1; }
+  @media (max-width: 760px) {
+    .head { flex-wrap: wrap; }
+    .head-right { margin-left: 0; width: 100%; }
+    .search { flex: 1; width: auto; }
+    .row-name { min-width: 0; }
+    .row-count { display: none; }
+    .kids { margin-left: 12px; padding-left: 14px; }
+    .kids > .node::before { left: -14px; width: 10px; }
   }
 </style>
 </head>
@@ -206,83 +162,31 @@
   <span class="brand">JUST UDHARI</span>
 </header>
 
-<main class="page view" id="viewSetup">
-  <div class="page-head">
-    <h1 class="page-title">Quick Stock <em>Setup</em></h1>
+<main class="page">
+  <!-- Header -->
+  <section class="head">
+    <span class="head-ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>
+    <div>
+      <h1>Quick Stock <em>Add</em></h1>
+      <p>Jewellery inventory me naye stock items jaldi add karo</p>
+    </div>
     <div class="head-right">
-      <button class="pill-btn outline" id="btnNewTop">+ New</button>
-      <a class="pill-btn navy" href="#list">☰ List</a>
-      <a class="home" href="#" aria-label="Home"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px;fill:currentColor;stroke:none"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg></a>
-      <span class="crumb">› Quick Stock Setup</span>
+      <input class="search" id="search" type="search" placeholder="🔍  Item, group ya SKU dhoondo…">
+      <button class="btn btn-primary" id="btnNewCat"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add New Category</button>
     </div>
-  </div>
+  </section>
 
-  <!-- Search + stats -->
-  <div class="strip">
-    <input class="search" id="search" type="search" placeholder="🔍  Koi bhi item dhoondo… (ring, payal, chain)">
-    <span class="stats" id="stats"></span>
-    <button class="btn btn-light" id="btnSetupAll" title="Saare ready items ek saath banao">⚡ Sab Setup Karo</button>
-  </div>
+  <!-- Tree -->
+  <section class="tree" id="tree"></section>
 
-  <!-- Step 1 -->
-  <div class="step-title"><span class="step-no">1</span>Material chuno</div>
-  <div class="mats" id="mats"></div>
-
-  <!-- Step 2 + 3 -->
-  <div class="work">
-    <section class="box">
-      <div class="step-title"><span class="step-no">2</span>Type chuno</div>
-      <div class="types" id="types"></div>
-    </section>
-
-    <section class="box">
-      <div class="step-title"><span class="step-no">3</span>Items tick karo <span class="hint">Jo tick karoge, wahi banega</span></div>
-      <div class="items-head" id="itemsHead"></div>
-      <div class="new-item" id="newItemWrap">
-        <input id="newItem" placeholder="+ List me nahi hai? Naam likho aur Enter dabao">
-      </div>
-      <div class="list" id="list"></div>
-    </section>
-  </div>
-
-  <!-- Bottom bar -->
-  <div class="bar">
-    <div class="bar-text"><b id="selCount">0</b> items selected</div>
-    <div class="bar-actions">
-      <button class="link-btn" id="btnView">Dekho</button>
-      <button class="btn btn-light" id="btnClear">Clear</button>
-      <button class="btn btn-primary" id="btnCreate">⚡ Items Banao</button>
+  <!-- Footer -->
+  <div class="foot">
+    <button class="cb" id="cbAll" aria-label="Sab select"></button>
+    <span class="foot-text"><b id="selCount">0</b> items selected</span>
+    <div class="btns">
+      <button class="btn btn-light" id="btnCancel">Cancel</button>
+      <button class="btn btn-primary" id="btnAdd"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add Selected Items</button>
     </div>
-  </div>
-</main>
-
-<!-- ================= LIST PAGE: stock me add hue item names ================= -->
-<main class="page view" id="viewList">
-  <div class="page-head">
-    <h1 class="page-title">Stock Item <em>List</em></h1>
-    <div class="head-right">
-      <a class="pill-btn outline" href="#">+ New</a>
-      <a class="home" href="#" aria-label="Home"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px;fill:currentColor;stroke:none"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg></a>
-      <span class="crumb">› Stock Item List</span>
-    </div>
-  </div>
-
-  <div class="l-cards" id="lCards"></div>
-
-  <div class="l-tools">
-    <input class="search" id="lSearch" type="search" placeholder="🔍  Item, type ya prefix se dhoondo…">
-    <div class="seg" id="lSeg" style="display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:3px">
-      <button data-f="all" class="btn" style="padding:7px 14px;font-size:13px">Sab</button>
-      <button data-f="new" class="btn" style="padding:7px 14px;font-size:13px">Abhi bane</button>
-      <button data-f="old" class="btn" style="padding:7px 14px;font-size:13px">Pehle se</button>
-    </div>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>SN.</th><th>Item Name</th><th>Material</th><th>Type / Group</th><th>Tag Prefix</th><th>Method</th><th>HSN</th><th>Kab add hua</th></tr></thead>
-      <tbody id="lBody"></tbody>
-    </table>
   </div>
 </main>
 
@@ -291,432 +195,499 @@ $(function () {
 
   // ================= ICONS =================
   const svg = d => `<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
+  const I = {
+    check: svg('<path d="M5 12l5 5 9-10"/>'),
+    plus: svg('<path d="M12 5v14M5 12h14"/>'),
+    chev: svg('<path d="M6 9l6 6 6-6"/>'),
+    edit: svg('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>'),
+    del: svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>')
+  };
   const MAT_ICON = {
     Gold: svg('<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/><path d="M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/>'),
     Silver: svg('<path d="M2 19h20l-3-7H5z"/><path d="M5 12l2.5-6h9L19 12"/><path d="M9 15.5h6"/>'),
-    Artificial: svg('<path d="M12 2.5l2.3 6.2 6.2 2.3-6.2 2.3L12 19.5l-2.3-6.2L3.5 11l6.2-2.3z"/>'),
+    Artificial: svg('<circle cx="12" cy="12" r="2.5"/><path d="M12 4a3 3 0 0 1 0 5.5M12 20a3 3 0 0 1 0-5.5M4 12a3 3 0 0 1 5.5 0M20 12a3 3 0 0 1-5.5 0M6.3 6.3a3 3 0 0 1 4 3.9M17.7 17.7a3 3 0 0 1-4-3.9M6.3 17.7a3 3 0 0 1 3.9-4M17.7 6.3a3 3 0 0 1-3.9 4"/>'),
     Stone: svg('<path d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19"/><path d="M12 21L8.5 9l3.5-5.5L15.5 9z"/>'),
     Franchise: svg('<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/>')
   };
-  const MATERIALS = ['Gold', 'Silver', 'Artificial', 'Stone', 'Franchise'];
-  const MAT_SUB = { Gold: 'Pure & Standard', Silver: 'Bullion & Articles', Artificial: 'Imitation Jewelry', Stone: 'Precious Gems', Franchise: 'Store Inventory' };
   const TYPE_ICON = [
-    ['kaan', svg('<circle cx="12" cy="5" r="2"/><path d="M12 7v3"/><path d="M8 14a4 4 0 0 0 8 0l-4-4z"/>')],
-    ['chudi', svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/>')],
-    ['haar', svg('<path d="M4 4c0 7 3.5 11 8 11s8-4 8-11"/><path d="M12 15v2"/><path d="M10 19l2-2 2 2-2 2z"/>')],
-    ['set', svg('<path d="M4 4c0 7 3.5 11 8 11s8-4 8-11"/><path d="M12 15v2"/><path d="M10 19l2-2 2 2-2 2z"/>')],
-    ['nath', svg('<circle cx="11" cy="13" r="6"/><circle cx="17" cy="9" r="1.6"/>')],
-    ['bichhiya', svg('<circle cx="12" cy="13" r="6"/><path d="M9 7l3-3 3 3"/>')],
-    ['kada', svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/>')],
-    ['bartan', svg('<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1 1-1 1-2M14 7c0-1 1-1 1-2"/>')],
-    ['pooja', svg('<path d="M12 3c2 2.5 2 4.5 0 6-2-1.5-2-3.5 0-6z"/><path d="M5 13h14l-2 6H7z"/>')],
-    ['navratna', svg('<path d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19"/>')],
-    ['upratna', svg('<path d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19"/>')],
-    ['other', svg('<path d="M12 2.5l2.3 6.2 6.2 2.3-6.2 2.3L12 19.5l-2.3-6.2L3.5 11l6.2-2.3z"/>')],
-    ['ring', svg('<circle cx="12" cy="14" r="6.5"/><path d="M9.5 5h5l-1.5 2.5h-2z"/>')],
-    ['chain', svg('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>')],
-    ['mangalsutra', svg('<path d="M5 4c0 6 3 10 7 10s7-4 7-10"/><circle cx="12" cy="18" r="2.5"/>')],
-    ['earring', svg('<circle cx="12" cy="5" r="2"/><path d="M12 7v3"/><path d="M8 14a4 4 0 0 0 8 0l-4-4z"/>')],
-    ['bangle', svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/>')],
-    ['necklace', svg('<path d="M4 4c0 7 3.5 11 8 11s8-4 8-11"/><path d="M12 15v2"/><path d="M10 19l2-2 2 2-2 2z"/>')],
-    ['pendant', svg('<path d="M12 2v5"/><circle cx="12" cy="14" r="6"/><circle cx="12" cy="14" r="2"/>')],
-    ['payal', svg('<path d="M3 12c3 4 15 4 18 0"/><circle cx="7" cy="16" r="1.2"/><circle cx="12" cy="17" r="1.2"/><circle cx="17" cy="16" r="1.2"/>')],
-    ['biscuit', svg('<rect x="4" y="7" width="16" height="10" rx="2"/>')],
-    ['coin', svg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/>')],
-    ['utensil', svg('<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1 1-1 1-2M14 7c0-1 1-1 1-2"/>')]
+    ['ring', '<circle cx="12" cy="14" r="6.5"/><path d="M9.5 5h5l-1.5 2.5h-2z"/>'],
+    ['chain', '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'],
+    ['mangalsutra', '<path d="M5 4c0 6 3 10 7 10s7-4 7-10"/><circle cx="12" cy="18" r="2.5"/>'],
+    ['kaan', '<circle cx="8" cy="5" r="1.6"/><path d="M8 6.6v2.4"/><path d="M5.5 13a2.5 2.5 0 0 0 5 0L8 9z"/><circle cx="16" cy="5" r="1.6"/><path d="M16 6.6v2.4"/><path d="M13.5 13a2.5 2.5 0 0 0 5 0L16 9z"/>'],
+    ['chudi', '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/>'],
+    ['kada', '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/>'],
+    ['haar', '<path d="M4 4c0 7 3.5 11 8 11s8-4 8-11"/><path d="M12 15v2"/><path d="M10 19l2-2 2 2-2 2z"/>'],
+    ['set', '<path d="M4 4c0 7 3.5 11 8 11s8-4 8-11"/><path d="M12 15v2"/><path d="M10 19l2-2 2 2-2 2z"/>'],
+    ['pendant', '<path d="M12 2v5"/><circle cx="12" cy="14" r="6"/><circle cx="12" cy="14" r="2"/>'],
+    ['nath', '<path d="M14 5a6 6 0 1 1-6.5 3"/><circle cx="16" cy="4.5" r="1.5"/>'],
+    ['payal', '<path d="M3 12c3 4 15 4 18 0"/><circle cx="7" cy="16" r="1.2"/><circle cx="12" cy="17" r="1.2"/><circle cx="17" cy="16" r="1.2"/>'],
+    ['bichhiya', '<circle cx="12" cy="13" r="6"/><path d="M9 7l3-3 3 3"/>'],
+    ['bartan', '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1 1-1 1-2M14 7c0-1 1-1 1-2"/>'],
+    ['pooja', '<path d="M12 3c2 2.5 2 4.5 0 6-2-1.5-2-3.5 0-6z"/><path d="M5 13h14l-2 6H7z"/>'],
+    ['coin', '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/>'],
+    ['ratna', '<path d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19"/>'],
+    ['other', '<path d="M12 2.5l2.3 6.2 6.2 2.3-6.2 2.3L12 19.5l-2.3-6.2L3.5 11l6.2-2.3z"/>']
   ];
+  const typeIcon = t => svg((TYPE_ICON.find(([k]) => t.toLowerCase().includes(k)) || TYPE_ICON[TYPE_ICON.length - 1])[1]);
   const MAT_COLOR = { Gold: 'var(--gold)', Silver: 'var(--silver)', Artificial: 'var(--artificial)', Stone: 'var(--stone)', Franchise: 'var(--franchise)' };
-  const typeIcon = t => (TYPE_ICON.find(([k]) => (t || '').toLowerCase().includes(k)) || [0, svg('<rect x="5" y="5" width="14" height="14" rx="3"/>')])[1];
-  const micon = (mat, html, lg) => `<span class="mico ${lg ? 'lg' : ''}" style="--c:${MAT_COLOR[mat]}">${html}</span>`;
-  const CHECK = `<span class="box-check">${svg('<path d="M5 12l5 5 9-10"/>')}</span>`;
 
   // ================= DATA =================
-  // Material wise default values (HSN, purity) - apne aap lagte hain
-  const MAT_DEFAULTS = {
-    Gold:       { hsn_code: '71131910', karet: '22',   tunch: 91.6 },
-    Silver:     { hsn_code: '71131120', karet: '92.5', tunch: 92.5 },
-    Artificial: { hsn_code: '71179090', karet: '0',    tunch: 0 },
-    Stone:      { hsn_code: '71039990', karet: '0',    tunch: 0 },
-    Franchise:  { hsn_code: '71131910', karet: '22',   tunch: 91.6 }   // branded / franchise store jewellery
-  };
-  // ['Naam'] = shop me pehle se hai,  'Naam' = banane ke liye ready  (real app me backend se aayega)
-  const G = (material, type, prefix, items, method) => ({
-    material, group_name: `${material}${material === 'Gold' ? ' 22K' : ''} - ${type}`, jewellery_type: type,
-    tag_prefix: prefix, gst_rate: 3.00, wastage: 0, ...MAT_DEFAULTS[material],
-    items: items.map(x => ({ item_name: Array.isArray(x) ? x[0] : x, already_have: Array.isArray(x), tag_prefix: prefix, method: method || 'both' }))
-  });
-  // Wahi naam jo jewellers dukaan pe roz bolte/likhte hain
-  let catalog = {
-    // ----- GOLD -----
-    gold_0: G('Gold', 'Ring', 'RNG', [['Ladies Ring'], ['Gents Ring'], 'Baby Ring', 'Couple Ring', 'Stone Ring', 'Plain Band', 'Navratna Ring']),
-    gold_1: G('Gold', 'Chain', 'CHN', [['Ladies Chain'], 'Gents Chain', 'Baby Chain', 'Rope Chain', 'Box Chain', 'Singapore Chain']),
-    gold_2: G('Gold', 'Mangalsutra', 'MNG', ['Short Mangalsutra', 'Long Mangalsutra', 'Vati Mangalsutra', 'Diamond Mangalsutra', 'Mangalsutra Pendant']),
-    gold_3: G('Gold', 'Kaan (Earrings)', 'EAR', [['Tops'], 'Jhumka', 'Bali', 'Chandbali', 'Kaan Chain', 'Baby Tops']),
-    gold_4: G('Gold', 'Chudi / Kada', 'BNG', [['Chudi'], ['Kangan'], 'Ladies Kada', 'Gents Kada', 'Baby Kada', 'Bracelet']),
-    gold_5: G('Gold', 'Haar / Set', 'SET', ['Necklace Set', 'Rani Haar', 'Choker Set', 'Long Haar', 'Temple Set']),
-    gold_6: G('Gold', 'Pendant / Locket', 'PND', ['God Pendant', 'Om Pendant', 'Letter Pendant', 'Locket', 'Pendant Set']),
-    gold_7: G('Gold', 'Nath / Tikka', 'NTH', ['Nath', 'Nose Pin', 'Laung', 'Mang Tikka', 'Matha Patti']),
-    gold_8: G('Gold', 'Coin / Biscuit', 'GCN', ['Gold Coin 1gm', 'Gold Coin 5gm', 'Gold Coin 10gm', 'Laxmi Coin', 'Gold Biscuit']),
-    // ----- SILVER -----
-    silver_0: G('Silver', 'Payal', 'PYL', [['Plain Payal'], 'Ghungroo Payal', 'Heavy Payal', 'Baby Payal', 'Pajeb']),
-    silver_1: G('Silver', 'Bichhiya', 'BCH', [['Plain Bichhiya'], 'Designer Bichhiya', 'Chhalla']),
-    silver_2: G('Silver', 'Kada / Chain', 'SKD', [['Silver Kada'], 'Silver Bracelet', 'Silver Chain', 'Kamarbandh', 'Silver Rakhi']),
-    silver_3: G('Silver', 'Bartan', 'BRT', ['Glass', 'Thali', 'Katori', 'Chammach', 'Lota', 'Baby Feeding Set'], 'loose'),
-    silver_4: G('Silver', 'Pooja Saman', 'PJA', ['Pooja Thali', 'Diya', 'Kalash', 'Ghanti', 'Murti', 'Chhatra'], 'loose'),
-    silver_5: G('Silver', 'Coin / Siki', 'SCN', ['Silver Coin 10gm', 'Silver Coin 20gm', 'Silver Coin 50gm', 'Laxmi-Ganesh Coin', 'Silver Biscuit'], 'tag'),
-    // ----- ARTIFICIAL -----
-    artificial_0: G('Artificial', 'Set', 'ASET', ['Necklace Set', 'Bridal Set', 'Kundan Set', 'AD Set', 'Oxidised Set'], 'tag'),
-    artificial_1: G('Artificial', 'Kaan (Earrings)', 'AEAR', ['Jhumka', 'Tops', 'Bali', 'Chandbali'], 'tag'),
-    artificial_2: G('Artificial', 'Chudi / Kangan', 'ABNG', ['Chudi', 'Kangan', 'Kada', 'Lakh Chudi'], 'tag'),
-    artificial_3: G('Artificial', 'Other', 'AOTH', ['Mang Tikka', 'Nath', 'Payal', 'Ring', 'Juda Pin'], 'tag'),
-    // ----- STONE (Ratna) -----
-    stone_0: G('Stone', 'Navratna', 'RTN', ['Manik (Ruby)', 'Panna (Emerald)', 'Pukhraj (Yellow Sapphire)', 'Neelam (Blue Sapphire)', 'Moti (Pearl)', 'Moonga (Coral)', 'Gomed', 'Lehsuniya (Cat\'s Eye)', 'Heera (Diamond)'], 'tag'),
-    stone_1: G('Stone', 'Upratna / Other', 'UPR', ['Opal', 'Firoza (Turquoise)', 'Sphatik', 'American Diamond (AD)', 'Navratna Set'], 'tag'),
-    // ----- FRANCHISE (brand / store stock) -----
-    franchise_0: G('Franchise', 'Ring', 'FRG', ['Ladies Ring', 'Gents Ring', 'Diamond Ring', 'Couple Band'], 'tag'),
-    franchise_1: G('Franchise', 'Chain', 'FCH', ['Ladies Chain', 'Gents Chain', 'Light Weight Chain'], 'tag'),
-    franchise_2: G('Franchise', 'Kaan (Earrings)', 'FER', ['Tops', 'Jhumka', 'Diamond Tops', 'Bali'], 'tag'),
-    franchise_3: G('Franchise', 'Set / Mangalsutra', 'FST', ['Necklace Set', 'Pendant Set', 'Mangalsutra', 'Diamond Set'], 'tag'),
-    franchise_4: G('Franchise', 'Coin', 'FCN', ['Gold Coin 1gm', 'Gold Coin 5gm', 'Gold Coin 10gm'], 'tag')
+  // Metal → Type → Group → Items  (common naam jo jewellers use karte hain)
+  // T(type, [ G(group, purity, skuPrefix, [item names]) ])
+  const G = (name, purity, sku, items) => ({ name, purity, sku, items });
+  const T = (name, groups) => ({ name, groups });
+  const RAW = {
+    Gold: [
+      T('Ring', [
+        G('Ladies Ring 22K', '22K', 'LR', ['Plain Ladies Ring', 'Stone Ladies Ring', 'Designer Ladies Ring', 'Fancy Ladies Ring', 'Solitaire Ring']),
+        G('Gents Ring 22K', '22K', 'GR', ['Plain Gents Ring', 'Stone Gents Ring', 'Signet Ring', 'Navratna Ring', 'Om Ring']),
+        G('Baby Ring 22K', '22K', 'BR', ['Plain Baby Ring', 'Name Ring', 'Heart Ring']),
+        G('Ring 18K Fancy', '18K', 'FR', ['Couple Band', 'Engagement Ring', 'Cocktail Ring', 'CZ Ring'])
+      ]),
+      T('Chain', [
+        G('Chain 22K Plain', '22K', 'CH', ['Box Chain', 'Rope Chain', 'Singapore Chain', 'Light Weight Chain', 'Kodi Chain']),
+        G('Chain 22K Gents', '22K', 'GC', ['Gents Rope Chain', 'Curb Chain', 'Heavy Gents Chain']),
+        G('Chain 24K Designer', '24K', 'DC', ['Designer Chain', 'Twisted Chain', 'Ball Chain']),
+        G('Chain 18K Designer', '18K', 'SC', ['Fancy Chain', 'Baby Chain', 'Nazariya'])
+      ]),
+      T('Mangalsutra', [
+        G('Short Mangalsutra', '22K', 'SM', ['Plain Short Mangalsutra', 'Diamond Pendant Mangalsutra', 'Vati Mangalsutra']),
+        G('Long Mangalsutra', '22K', 'LM', ['Traditional Mangalsutra', 'Long Vati Mangalsutra', 'Double Line Mangalsutra'])
+      ]),
+      T('Kaan (Earrings)', [
+        G('Tops', '22K', 'TP', ['Plain Tops', 'Stone Tops', 'Baby Tops', 'Flower Tops']),
+        G('Jhumka', '22K', 'JH', ['Small Jhumka', 'Heavy Jhumka', 'Chandbali']),
+        G('Bali', '22K', 'BL', ['Plain Bali', 'Designer Bali', 'Kaan Chain'])
+      ]),
+      T('Chudi / Kada', [
+        G('Chudi', '22K', 'CD', ['Plain Chudi', 'Designer Chudi', 'Kangan']),
+        G('Kada', '22K', 'KD', ['Ladies Kada', 'Gents Kada', 'Baby Kada']),
+        G('Bracelet', '22K', 'BC', ['Ladies Bracelet', 'Gents Bracelet', 'Kids Bracelet'])
+      ]),
+      T('Haar / Set', [
+        G('Necklace Set', '22K', 'NS', ['Light Necklace Set', 'Choker Set', 'Temple Set']),
+        G('Rani Haar', '22K', 'RH', ['Rani Haar', 'Long Haar', 'Mala'])
+      ]),
+      T('Pendant / Locket', [
+        G('Pendant', '22K', 'PD', ['God Pendant', 'Om Pendant', 'Letter Pendant', 'Heart Pendant']),
+        G('Locket', '22K', 'LK', ['Photo Locket', 'Plain Locket'])
+      ]),
+      T('Nath / Nosepin', [
+        G('Nosepin', '22K', 'NP', ['Plain Nosepin', 'Stone Nosepin', 'Laung']),
+        G('Nath / Tikka', '22K', 'NT', ['Nath', 'Mang Tikka', 'Matha Patti'])
+      ]),
+      T('Coin / Biscuit', [
+        G('Gold Coin 24K', '24K', 'GN', ['Gold Coin 1gm', 'Gold Coin 2gm', 'Gold Coin 5gm', 'Gold Coin 10gm', 'Laxmi Coin']),
+        G('Gold Biscuit 24K', '24K', 'GB', ['Gold Biscuit 50gm', 'Gold Biscuit 100gm'])
+      ])
+    ],
+    Silver: [
+      T('Payal', [
+        G('Ladies Payal', '92.5', 'PY', ['Plain Payal', 'Ghungroo Payal', 'Heavy Payal', 'Pajeb']),
+        G('Baby Payal', '92.5', 'BP', ['Baby Payal', 'Baby Ghungroo Payal'])
+      ]),
+      T('Bichhiya', [
+        G('Bichhiya', '92.5', 'BY', ['Plain Bichhiya', 'Designer Bichhiya', 'Adjustable Bichhiya']),
+        G('Chhalla', '92.5', 'CL', ['Plain Chhalla', 'Stone Chhalla'])
+      ]),
+      T('Kada / Chain', [
+        G('Silver Kada', '92.5', 'SK', ['Ladies Kada', 'Gents Kada', 'Baby Kada']),
+        G('Silver Chain', '92.5', 'SN', ['Ladies Chain', 'Gents Chain']),
+        G('Silver Other', '92.5', 'SO', ['Kamarbandh', 'Silver Rakhi', 'Silver Bracelet'])
+      ]),
+      T('Bartan', [
+        G('Dining Bartan', '99.9', 'BT', ['Glass', 'Thali', 'Katori', 'Chammach', 'Lota']),
+        G('Baby Set', '99.9', 'BS', ['Baby Feeding Set', 'Baby Glass', 'Baby Katori-Chammach'])
+      ]),
+      T('Pooja Saman', [
+        G('Pooja Items', '99.9', 'PJ', ['Pooja Thali', 'Diya', 'Kalash', 'Ghanti']),
+        G('Murti', '99.9', 'MT', ['Ganesh Murti', 'Laxmi Murti', 'Laxmi-Ganesh Set'])
+      ]),
+      T('Coin / Biscuit', [
+        G('Silver Coin', '99.9', 'SC', ['Silver Coin 10gm', 'Silver Coin 20gm', 'Silver Coin 50gm', 'Laxmi-Ganesh Coin']),
+        G('Silver Biscuit', '99.9', 'SB', ['Silver Biscuit 100gm', 'Silver Bar 1kg'])
+      ])
+    ],
+    Artificial: [
+      T('Set', [
+        G('Bridal Set', 'Imitation', 'AB', ['Kundan Bridal Set', 'AD Bridal Set', 'Polki Set']),
+        G('Light Set', 'Imitation', 'AL', ['Necklace Set', 'Oxidised Set', 'Pendant Set'])
+      ]),
+      T('Kaan (Earrings)', [
+        G('Earrings', 'Imitation', 'AE', ['Jhumka', 'Tops', 'Bali', 'Chandbali'])
+      ]),
+      T('Chudi / Kangan', [
+        G('Chudi', 'Imitation', 'AC', ['Metal Chudi', 'Lakh Chudi', 'Kangan', 'Kada'])
+      ]),
+      T('Other', [
+        G('Accessories', 'Imitation', 'AA', ['Mang Tikka', 'Nath', 'Payal', 'Ring', 'Juda Pin'])
+      ])
+    ],
+    Stone: [
+      T('Navratna', [
+        G('Mukhya Ratna', 'Natural', 'RT', ['Manik (Ruby)', 'Panna (Emerald)', 'Pukhraj (Yellow Sapphire)', 'Neelam (Blue Sapphire)', 'Heera (Diamond)']),
+        G('Other Ratna', 'Natural', 'RO', ['Moti (Pearl)', 'Moonga (Coral)', 'Gomed', "Lehsuniya (Cat's Eye)"])
+      ]),
+      T('Upratna / Other', [
+        G('Upratna', 'Natural', 'UP', ['Opal', 'Firoza (Turquoise)', 'Sphatik', 'Navratna Set']),
+        G('AD / CZ', 'Lab', 'AD', ['American Diamond', 'CZ Stone'])
+      ])
+    ],
+    Franchise: [
+      T('Ring', [
+        G('Franchise Ladies Ring', '22K', 'FL', ['Ladies Ring', 'Diamond Ring']),
+        G('Franchise Gents Ring', '22K', 'FG', ['Gents Ring', 'Couple Band'])
+      ]),
+      T('Chain', [G('Franchise Chain', '22K', 'FC', ['Ladies Chain', 'Gents Chain', 'Light Weight Chain'])]),
+      T('Kaan (Earrings)', [G('Franchise Earrings', '22K', 'FE', ['Tops', 'Jhumka', 'Diamond Tops', 'Bali'])]),
+      T('Set / Mangalsutra', [
+        G('Franchise Set', '22K', 'FS', ['Necklace Set', 'Pendant Set', 'Diamond Set']),
+        G('Franchise Mangalsutra', '22K', 'FM', ['Mangalsutra', 'Diamond Mangalsutra'])
+      ]),
+      T('Coin', [G('Franchise Coin', '24K', 'FN', ['Gold Coin 1gm', 'Gold Coin 5gm', 'Gold Coin 10gm'])])
+    ]
   };
 
+  // Demo weight (real app me backend se aayega) - type ke hisaab se range
+  const WT = { ring: [3, 7], chain: [8, 22], mangalsutra: [10, 25], kaan: [2, 8], chudi: [10, 30], kada: [12, 40], haar: [25, 60], set: [20, 55],
+    pendant: [1.5, 5], nath: [0.5, 4], payal: [30, 80], bichhiya: [3, 10], bartan: [60, 300], pooja: [40, 250], ratna: [0.5, 6], other: [2, 15] };
+  let seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  function demoWeight(type, name) {
+    const m = name.match(/(\d+)\s*(gm|kg)/i);
+    if (m) return +m[1] * (m[2].toLowerCase() === 'kg' ? 1000 : 1);
+    const k = Object.keys(WT).find(k => type.toLowerCase().includes(k)) || 'other';
+    const [a, b] = WT[k];
+    return Math.round((a + rnd() * (b - a)) * 100) / 100;
+  }
 
-  // ================= ADDED LOG (browser me yaad rehta hai) =================
-  // Real app me ye list backend (items table) se aayegi
-  const LOG_KEY = 'ju-quick-stock-log';
-  let addedLog = [];
-  try { addedLog = JSON.parse(localStorage.getItem(LOG_KEY)) || []; } catch (e) {}
-  const saveLog = () => { try { localStorage.setItem(LOG_KEY, JSON.stringify(addedLog)); } catch (e) {} };
-  // Pichli baar bane items ko wapas "shop me hai" mark karo
-  addedLog.forEach(l => {
-    if (!catalog[l.gid]) catalog[l.gid] = G(l.material, l.jewellery_type, l.tag_prefix, []);
-    let it = catalog[l.gid].items.find(i => i.item_name === l.item_name);
-    if (!it) { it = { item_name: l.item_name, tag_prefix: l.tag_prefix, method: l.method }; catalog[l.gid].items.push(it); }
-    it.already_have = true;
-  });
+  // Tree banao (har item ko id do)
+  let uid = 0;
+  const metals = Object.keys(RAW).map(mName => ({
+    name: mName,
+    types: RAW[mName].map(t => ({
+      name: t.name,
+      groups: t.groups.map(g => ({
+        name: g.name, purity: g.purity, sku: g.sku,
+        items: g.items.map((n, i) => {
+          const gross = demoWeight(t.name, n);
+          const coin = /coin|biscuit|bar/i.test(n);
+          const net = coin ? gross : Math.round(gross * (0.92 + rnd() * 0.08) * 100) / 100;
+          return { id: ++uid, name: n, sku: g.sku + String(i + 1).padStart(3, '0'), purity: g.purity, gross, net, qty: Math.floor(rnd() * 5) };
+        })
+      }))
+    }))
+  }));
 
   // ================= STATE =================
-  let selected = {};          // { "gold_0|Gold Solitaire Ring 22K": true }
-  let curMat = 'Gold';
-  let curGroup = 'gold_0';
-  let hideExisting = false;
-
-  const key = (gid, n) => gid + '|' + n;
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ready = gid => catalog[gid].items.filter(i => !i.already_have);
-  const selIn = gid => ready(gid).filter(i => selected[key(gid, i.item_name)]).length;
-  const groupsOf = m => Object.keys(catalog).filter(gid => catalog[gid].material === m);
-  const splitKey = k => { const p = k.split('|'); return [p[0], p.slice(1).join('|')]; };
-
-  // Backend ko jaane wala item (senior ke format jaisa)
-  function payloadItem(gid, item) {
-    const g = catalog[gid];
-    return {
-      item_name: item.item_name, material: g.material, group_name: g.group_name, jewellery_type: g.jewellery_type,
-      hsn_code: g.hsn_code, gst_rate: g.gst_rate, karet: g.karet, tunch: g.tunch, wastage: g.wastage,
-      stock_method: item.method, tag_prefix: item.tag_prefix, tag_digit: 4, mode: 'master_only'
-    };
+  let selected = new Set();
+  const open = new Set(['Gold', 'Gold|Chain', 'Gold|Chain|Chain 22K Plain']);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const unit = m => m === 'Stone' ? 'ct' : 'g';
+  const itemsOfGroup = g => g.items;
+  const itemsOfType = t => t.groups.flatMap(itemsOfGroup);
+  const itemsOfMetal = m => m.types.flatMap(itemsOfType);
+  const allItems = () => metals.flatMap(itemsOfMetal);
+  const find = id => {
+    for (const m of metals) for (const t of m.types) for (const g of t.groups) {
+      const i = g.items.findIndex(x => x.id === id);
+      if (i > -1) return { m, t, g, item: g.items[i], idx: i };
+    }
+  };
+  function cbState(items) {
+    const n = items.filter(i => selected.has(i.id)).length;
+    return !n ? '' : n === items.length ? 'on' : 'part';
   }
+  const cb = (state, attrs) => `<button class="cb ${state}" ${attrs} aria-label="Select">${I.check}</button>`;
 
   // ================= RENDER =================
-  function renderTop() {
-    let total = 0, exist = 0;
-    Object.values(catalog).forEach(g => { total += g.items.length; exist += g.items.filter(i => i.already_have).length; });
-    $('#stats').html(`<b>${total}</b> items • <b style="color:var(--green)">${exist}</b> shop me • <b style="color:var(--orange)">${total - exist}</b> ready`);
-    const sel = Object.keys(selected).length;
-    $('#selCount').text(sel);
-    $('#btnCreate').prop('disabled', !sel).text(sel ? `⚡ ${sel} Items Banao` : '⚡ Items Banao');
-  }
-
-  function renderMats() {
-    $('#mats').addClass('has-active').html(MATERIALS.map(m => {
-      const gids = groupsOf(m);
-      const items = gids.reduce((a, g) => a + catalog[g].items.length, 0);
-      const rdy = gids.reduce((a, g) => a + ready(g).length, 0);
-      const sel = gids.reduce((a, g) => a + selIn(g), 0);
-      return `<button class="mat ${m === curMat ? 'active' : ''}" data-m="${m}">
-        <div class="mat-top">
-          <span class="mat-ico" style="--c:${MAT_COLOR[m]}">${MAT_ICON[m]}${sel ? `<span class="sel-badge">${sel}✓</span>` : ''}</span>
-          <span><b>${m}</b><span class="sub">${MAT_SUB[m]}</span></span>
-        </div>
-        <div class="mat-stats">
-          <div><small>TYPES</small><strong>${gids.length}</strong></div>
-          <div><small>ITEMS</small><strong>${items}</strong></div>
-          <div class="rdy"><small>READY</small><strong>${rdy}</strong></div>
-        </div>
-      </button>`;
-    }).join(''));
-  }
-
-  function renderTypes() {
-    $('#types').html(groupsOf(curMat).map(gid => {
-      const g = catalog[gid], r = ready(gid).length, s = selIn(gid);
-      const cnt = !r ? '<span class="cnt done">✓ Sab hai</span>'
-                : s ? `<span class="cnt on">${s}/${r} ✓</span>` : `<span class="cnt">${r} ready</span>`;
-      return `<button class="type ${gid === curGroup ? 'active' : ''}" data-gid="${gid}">
-        ${micon(g.material, typeIcon(g.jewellery_type))}${esc(g.jewellery_type)}${cnt}</button>`;
-    }).join('') + `<button class="type add-type" id="btnAddType">+ Naya Type banao</button>`);
-  }
-
-  function rowHtml(gid, item, showGroup) {
-    const g = catalog[gid];
-    const on = !!selected[key(gid, item.item_name)];
-    const sub = item.already_have ? '✓ Shop me pehle se hai'
-              : `${showGroup ? esc(g.material + ' • ' + g.jewellery_type) + ' • ' : ''}Tag: ${esc(item.tag_prefix)}`;
-    return `<button class="row ${item.already_have ? 'done' : on ? 'on' : ''}" data-gid="${gid}" data-name="${esc(item.item_name)}">
-      ${CHECK}<span><div class="row-name">${esc(item.item_name)}</div><div class="row-sub">${sub}</div></span></button>`;
-  }
-
-  function renderItems() {
+  function render() {
     const q = $('#search').val().trim().toLowerCase();
+    const match = (m, t, g, i) => !q || [i.name, i.sku, g.name, t.name, m.name].join(' ').toLowerCase().includes(q);
+    let html = '';
 
-    // Search mode: saare materials me dhoondo
-    if (q) {
-      $('#itemsHead').html(`<div><h3>Search: "${esc(q)}"</h3><p>Saare materials me se results</p></div>`);
-      $('#newItemWrap').hide();
-      const rows = [];
-      Object.keys(catalog).forEach(gid => catalog[gid].items.forEach(i => {
-        if (i.item_name.toLowerCase().includes(q) || catalog[gid].jewellery_type.toLowerCase().includes(q)) rows.push(rowHtml(gid, i, true));
-      }));
-      $('#list').html(rows.join('') || '<p class="empty">Kuch nahi mila.</p>');
-      return;
-    }
+    metals.forEach(m => {
+      const mItems = itemsOfMetal(m);
+      const mVisible = m.types.some(t => t.groups.some(g => g.items.some(i => match(m, t, g, i))));
+      if (q && !mVisible) return;
+      const mKey = m.name;
+      const mOpen = q || open.has(mKey);
+      const mSel = mItems.filter(i => selected.has(i.id)).length;
+      const inStock = mItems.filter(i => i.qty > 0).length;
 
-    $('#newItemWrap').show();
-    const g = catalog[curGroup];
-    const r = ready(curGroup).length, s = selIn(curGroup);
-    $('#itemsHead').html(`
-      ${micon(g.material, typeIcon(g.jewellery_type), true)}
-      <div><h3>${esc(g.material)} • ${esc(g.jewellery_type)}</h3><p>${g.items.length} items • ${g.items.length - r} shop me • ${r} ready</p></div>
-      <div class="head-actions">
-        <label class="prefix">Tag Prefix <input id="prefix" maxlength="10" value="${esc(g.tag_prefix)}"></label>
-        <label class="toggle-line"><input type="checkbox" id="hideExist" ${hideExisting ? 'checked' : ''}> Shop wale chhupao</label>
-        ${r ? `<button class="link-btn" id="btnAllType">${s === r ? 'Sab hatao' : 'Sab tick karo'}</button>` : ''}
-      </div>`);
-    const items = g.items.filter(i => !(hideExisting && i.already_have));
-    $('#list').html(items.map(i => rowHtml(curGroup, i)).join('') || '<p class="empty">Saare items shop me pehle se hain ✓</p>');
-  }
+      html += `<div class="node metal ${mOpen ? 'open' : ''}" data-key="${esc(mKey)}">
+        <div class="row-line" data-toggle="${esc(mKey)}">
+          ${cb(cbState(mItems), `data-sel="metal" data-m="${esc(m.name)}"`)}
+          <span class="m-ico" style="--c:${MAT_COLOR[m.name] || 'var(--orange)'}">${MAT_ICON[m.name] || MAT_ICON.Gold}</span>
+          <span class="row-name">${esc(m.name)}</span>
+          <span class="stock-pill">In Stock: ${inStock} items</span>
+          ${mSel ? `<span class="sel-pill">${mSel} selected</span>` : ''}
+          <div class="row-actions">
+            <button class="btn btn-add" data-add="type" data-m="${esc(m.name)}">${I.plus}Add Type</button>
+            <button class="chev" aria-label="Khol/band">${I.chev}</button>
+          </div>
+        </div>
+        <div class="kids">`;
 
-  function renderAll() { renderTop(); renderMats(); renderTypes(); renderItems(); }
+      m.types.forEach(t => {
+        const tItems = itemsOfType(t);
+        if (q && !t.groups.some(g => g.items.some(i => match(m, t, g, i)))) return;
+        const tKey = m.name + '|' + t.name;
+        const tOpen = q || open.has(tKey);
+        html += `<div class="node type ${tOpen ? 'open' : ''}">
+          <div class="row-line" data-toggle="${esc(tKey)}">
+            ${cb(cbState(tItems), `data-sel="type" data-m="${esc(m.name)}" data-t="${esc(t.name)}"`)}
+            <span class="t-ico" style="--c:${MAT_COLOR[m.name] || 'var(--orange)'}">${typeIcon(t.name)}</span>
+            <span class="row-name">${esc(t.name)}</span>
+            <span class="row-count">${tItems.length} items</span>
+            <div class="row-actions">
+              <button class="btn btn-add" data-add="group" data-m="${esc(m.name)}" data-t="${esc(t.name)}">${I.plus}Add Group</button>
+              <button class="chev" aria-label="Khol/band">${I.chev}</button>
+            </div>
+          </div>
+          <div class="kids">`;
 
-  // ================= ACTIONS =================
-  const toast = (icon, title) => Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer: 1600 });
-
-  function setGroup(gid, on) {
-    ready(gid).forEach(i => { const k = key(gid, i.item_name); if (on) selected[k] = true; else delete selected[k]; });
-  }
-
-  function createItems(keys) {
-    if (!keys.length) return;
-    const payload = keys.map(k => { const [gid, n] = splitKey(k); return payloadItem(gid, catalog[gid].items.find(i => i.item_name === n)); });
-    const groups = new Set(payload.map(p => p.group_name)).size;
-    Swal.fire({ title: 'Items ban rahe hain…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-
-    // ===== Yahan AJAX call lagani hai =====
-    // $.post('/stock/quick-setup', { items: payload }).done(() => { ... })
-    console.log('Create payload:', payload);
-    setTimeout(() => {
-      keys.forEach(k => {
-        const [gid, n] = splitKey(k);
-        const it = catalog[gid].items.find(i => i.item_name === n);
-        if (it) {
-          it.already_have = true;      // ab "shop me hai" ban gaya
-          const g = catalog[gid];
-          addedLog.unshift({ gid, item_name: it.item_name, material: g.material, jewellery_type: g.jewellery_type,
-            group_name: g.group_name, tag_prefix: it.tag_prefix, method: it.method, hsn_code: g.hsn_code, at: Date.now() });
-        }
-        delete selected[k];
+        t.groups.forEach(g => {
+          const visibleItems = g.items.filter(i => match(m, t, g, i));
+          if (q && !visibleItems.length) return;
+          const gKey = tKey + '|' + g.name;
+          const gOpen = q || open.has(gKey);
+          html += `<div class="node group ${gOpen ? 'open' : ''}">
+            <div class="row-line" data-toggle="${esc(gKey)}">
+              ${cb(cbState(g.items), `data-sel="group" data-m="${esc(m.name)}" data-t="${esc(t.name)}" data-g="${esc(g.name)}"`)}
+              <span class="t-ico" style="--c:${MAT_COLOR[m.name] || 'var(--orange)'}">${typeIcon(t.name)}</span>
+              <span class="row-name">${esc(g.name)}</span>
+              <span class="row-count">${g.items.length} items</span>
+              <div class="row-actions">
+                <button class="btn btn-add" data-add="item" data-m="${esc(m.name)}" data-t="${esc(t.name)}" data-g="${esc(g.name)}">${I.plus}Add Item</button>
+                <button class="chev" aria-label="Khol/band">${I.chev}</button>
+              </div>
+            </div>
+            <div class="kids" style="margin-left:0;padding-left:0;border-left:0">
+              <div class="items">${tableHtml(m, g, visibleItems)}</div>
+            </div>
+          </div>`;
+        });
+        html += `</div></div>`;
       });
-      saveLog();
-      renderAll();
-      Swal.fire({
-        icon: 'success', title: 'Ho gaya!',
-        html: `<div class="sw-sum"><div><span>Groups</span><b>${groups}</b></div><div><span>Items bane</span><b>${payload.length}</b></div></div>`,
-        showCancelButton: true, confirmButtonText: '☰ List dekho', cancelButtonText: 'Aur add karo'
-      }).then(r => { if (r.isConfirmed) location.hash = 'list'; });
-    }, 900);
+      html += `</div></div>`;
+    });
+
+    $('#tree').html(html || '<p class="empty">Kuch nahi mila.</p>');
+    $('#tree .group > .kids > .items').parent().parent().find('> .kids').each(function () { $(this).find('> .items').css('border-top', '0'); });
+
+    const n = selected.size;
+    $('#selCount').text(n);
+    $('#btnAdd').prop('disabled', !n);
+    $('#cbAll').attr('class', 'cb ' + cbState(allItems())).html(I.check);
   }
 
-  function addCustomItem(name) {
-    const g = catalog[curGroup];
-    if (g.items.some(i => i.item_name.toLowerCase() === name.toLowerCase())) { toast('info', 'Ye item already list me hai'); return; }
-    g.items.unshift({ item_name: name, already_have: false, tag_prefix: g.tag_prefix, method: 'both' });
-    selected[key(curGroup, name)] = true;
-    renderAll();
-    toast('success', `"${name}" add aur tick ho gaya`);
+  function tableHtml(m, g, items) {
+    if (!items.length) return `<div class="no-items">Is group me abhi koi item nahi hai. "Add Item" se add karo.</div>`;
+    const u = unit(m.name);
+    return `<table>
+      <thead><tr>
+        <th style="width:40px">${cb(cbState(items), `data-sel="table" data-ids="${items.map(i => i.id).join(',')}"`)}</th>
+        <th style="width:36px">#</th><th>Item Name</th><th>Code / SKU</th><th>Purity</th>
+        <th>Gross Wt.</th><th>Net Wt.</th><th>Qty</th><th>Status</th><th>Actions</th>
+      </tr></thead>
+      <tbody>${items.map((i, n) => `
+        <tr class="${selected.has(i.id) ? 'on' : ''}">
+          <td>${cb(selected.has(i.id) ? 'on' : '', `data-sel="item" data-id="${i.id}"`)}</td>
+          <td>${n + 1}</td>
+          <td class="td-name">${esc(i.name)}</td>
+          <td class="sku">${esc(i.sku)}</td>
+          <td>${esc(i.purity)}</td>
+          <td>${i.gross.toFixed(2)} ${u}</td>
+          <td>${i.net.toFixed(2)} ${u}</td>
+          <td>${i.qty}</td>
+          <td>${i.qty > 0 ? '<span class="status in">In Stock</span>' : '<span class="status out">Out of Stock</span>'}</td>
+          <td>
+            <button class="act" data-edit="${i.id}" aria-label="Edit">${I.edit}</button>
+            <button class="act del" data-del="${i.id}" aria-label="Delete">${I.del}</button>
+          </td>
+        </tr>`).join('')}
+      </tbody></table>`;
+  }
+
+  // ================= HELPERS =================
+  const toast = (icon, title) => Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer: 1600 });
+  const getM = n => metals.find(m => m.name === n);
+  const getT = (m, n) => getM(m).types.find(t => t.name === n);
+  const getG = (m, t, n) => getT(m, t).groups.find(g => g.name === n);
+  function toggleItems(items) {
+    const allOn = items.length && items.every(i => selected.has(i.id));
+    items.forEach(i => allOn ? selected.delete(i.id) : selected.add(i.id));
+  }
+
+  // Item add / edit form
+  function itemForm(m, g, item) {
+    const u = unit(m);
+    return `<div class="sw-form">
+      <label class="full">Item Name <input id="fName" value="${item ? esc(item.name) : ''}" placeholder="e.g. Designer Chain"></label>
+      <label>Code / SKU <input id="fSku" value="${esc(item ? item.sku : g.sku + String(g.items.length + 1).padStart(3, '0'))}"></label>
+      <label>Purity <input id="fPurity" value="${esc(item ? item.purity : g.purity)}"></label>
+      <label>Gross Wt. (${u}) <input id="fGross" type="number" step="0.01" min="0" value="${item ? item.gross : ''}"></label>
+      <label>Net Wt. (${u}) <input id="fNet" type="number" step="0.01" min="0" value="${item ? item.net : ''}"></label>
+      <label class="full">Qty <input id="fQty" type="number" step="1" min="0" value="${item ? item.qty : 1}"></label>
+    </div>`;
+  }
+  function readItemForm() {
+    const name = $('#fName').val().trim();
+    const gross = +$('#fGross').val() || 0, net = +$('#fNet').val() || 0, qty = Math.max(0, parseInt($('#fQty').val()) || 0);
+    if (!name) return Swal.showValidationMessage('Item ka naam likho'), false;
+    if (net > gross) return Swal.showValidationMessage('Net weight, Gross se zyada nahi ho sakta'), false;
+    return { name, sku: $('#fSku').val().trim(), purity: $('#fPurity').val().trim(), gross, net, qty };
   }
 
   // ================= EVENTS =================
-  // Step 1: material
-  $('#mats').on('click', '.mat', function () {
-    curMat = $(this).data('m');
-    curGroup = groupsOf(curMat)[0];
-    $('#search').val('');
-    renderAll();
+  // Khol / band (row click ya chevron)
+  $('#tree').on('click', '.row-line', function (e) {
+    if ($(e.target).closest('.cb, .btn-add').length) return;
+    const k = $(this).data('toggle');
+    open.has(k) ? open.delete(k) : open.add(k);
+    render();
   });
 
-  // Step 2: type
-  $('#types').on('click', '.type[data-gid]', function () {
-    curGroup = $(this).data('gid');
-    $('#search').val('');
-    renderAll();
+  // Checkbox (metal / type / group / table / item)
+  $('#tree').on('click', '.cb', function (e) {
+    e.stopPropagation();
+    const d = this.dataset;
+    if (d.sel === 'item') { const id = +d.id; selected.has(id) ? selected.delete(id) : selected.add(id); }
+    else if (d.sel === 'metal') toggleItems(itemsOfMetal(getM(d.m)));
+    else if (d.sel === 'type') toggleItems(itemsOfType(getT(d.m, d.t)));
+    else if (d.sel === 'group') toggleItems(getG(d.m, d.t, d.g).items);
+    else if (d.sel === 'table') toggleItems(d.ids.split(',').map(Number).map(id => find(id).item));
+    render();
+  });
+  $('#cbAll').on('click', () => { toggleItems(allItems()); render(); });
+
+  // Add Type / Group / Item
+  $('#tree').on('click', '.btn-add', function (e) {
+    e.stopPropagation();
+    const d = this.dataset;
+    if (d.add === 'type') {
+      Swal.fire({
+        title: `Naya Type (${d.m})`,
+        html: `<div class="sw-form"><label class="full">Type ka naam <input id="fType" placeholder="e.g. Bajuband, Kamarbandh"></label>
+               <label class="full">Pehla Group ka naam <input id="fGrp" placeholder="e.g. Bajuband 22K Plain"></label></div>`,
+        showCancelButton: true, confirmButtonText: 'Add Type', cancelButtonText: 'Cancel',
+        didOpen: () => $('#fType').trigger('focus'),
+        preConfirm: () => {
+          const t = $('#fType').val().trim();
+          if (!t) return Swal.showValidationMessage('Type ka naam likho'), false;
+          if (getM(d.m).types.some(x => x.name.toLowerCase() === t.toLowerCase())) return Swal.showValidationMessage('Ye type pehle se hai'), false;
+          return { t, g: $('#fGrp').val().trim() };
+        }
+      }).then(r => {
+        if (!r.isConfirmed) return;
+        const m = getM(d.m), base = m.types.flatMap(t => t.groups)[0];
+        const groups = r.value.g ? [{ name: r.value.g, purity: base ? base.purity : '', sku: r.value.g.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase(), items: [] }] : [];
+        m.types.push({ name: r.value.t, groups });
+        open.add(d.m); open.add(d.m + '|' + r.value.t);
+        render(); toast('success', `"${r.value.t}" type add ho gaya`);
+      });
+    }
+    if (d.add === 'group') {
+      const t = getT(d.m, d.t), base = t.groups[0];
+      Swal.fire({
+        title: `Naya Group (${d.t})`,
+        html: `<div class="sw-form"><label class="full">Group ka naam <input id="fGrp" placeholder="e.g. ${esc(d.t)} 22K Designer"></label>
+               <label>Purity <input id="fPur" value="${esc(base ? base.purity : '22K')}"></label>
+               <label>SKU Prefix <input id="fSkuP" maxlength="4" placeholder="e.g. CH" style="text-transform:uppercase"></label></div>`,
+        showCancelButton: true, confirmButtonText: 'Add Group', cancelButtonText: 'Cancel',
+        didOpen: () => $('#fGrp').trigger('focus'),
+        preConfirm: () => {
+          const g = $('#fGrp').val().trim();
+          if (!g) return Swal.showValidationMessage('Group ka naam likho'), false;
+          if (t.groups.some(x => x.name.toLowerCase() === g.toLowerCase())) return Swal.showValidationMessage('Ye group pehle se hai'), false;
+          return { g, p: $('#fPur').val().trim(), s: ($('#fSkuP').val().trim() || g.replace(/[^A-Za-z]/g, '').slice(0, 2)).toUpperCase() };
+        }
+      }).then(r => {
+        if (!r.isConfirmed) return;
+        t.groups.push({ name: r.value.g, purity: r.value.p, sku: r.value.s, items: [] });
+        open.add(d.m + '|' + d.t + '|' + r.value.g);
+        render(); toast('success', `"${r.value.g}" group add ho gaya`);
+      });
+    }
+    if (d.add === 'item') {
+      const g = getG(d.m, d.t, d.g);
+      Swal.fire({
+        title: `Naya Item (${d.g})`, html: itemForm(d.m, g),
+        showCancelButton: true, confirmButtonText: 'Add Item', cancelButtonText: 'Cancel',
+        didOpen: () => $('#fName').trigger('focus'), preConfirm: readItemForm
+      }).then(r => {
+        if (!r.isConfirmed) return;
+        const it = { id: ++uid, ...r.value };
+        g.items.push(it); selected.add(it.id);
+        open.add(d.m + '|' + d.t + '|' + d.g);
+        render(); toast('success', `"${it.name}" add aur select ho gaya`);
+      });
+    }
   });
 
-  // Step 3: item tick
-  $('#list').on('click', '.row:not(.done)', function () {
-    const k = key($(this).data('gid'), $(this).data('name'));
-    if (selected[k]) delete selected[k]; else selected[k] = true;
-    renderAll();
-  });
-  $('#itemsHead').on('click', '#btnAllType', function () {
-    setGroup(curGroup, selIn(curGroup) < ready(curGroup).length);
-    renderAll();
-  });
-  $('#itemsHead').on('change', '#hideExist', function () { hideExisting = this.checked; renderItems(); });
-  $('#itemsHead').on('change', '#prefix', function () {
-    const p = ($(this).val().trim() || 'TAG').toUpperCase();
-    const g = catalog[curGroup];
-    g.tag_prefix = p;
-    g.items.forEach(i => { if (!i.already_have) i.tag_prefix = p; });
-    renderItems();
-    toast('success', `Tag prefix "${p}" laga diya`);
-  });
-  $('#newItem').on('keydown', function (e) {
-    if (e.key !== 'Enter') return;
-    const n = $(this).val().trim();
-    if (n) { addCustomItem(n); $(this).val(''); }
-  });
-  $('#search').on('input', renderItems);
-
-  // Naya type (custom group)
-  $('#btnNewTop').on('click', () => $('#btnAddType').trigger('click'));
-  $('#types').on('click', '#btnAddType', function () {
+  // Edit / Delete
+  $('#tree').on('click', '[data-edit]', function () {
+    const f = find(+this.dataset.edit);
     Swal.fire({
-      title: `Naya ${curMat} Type`,
-      html: `<div class="sw-form">
-          <label>Type ka naam <input id="cgType" placeholder="e.g. Kada, Bracelet, Nath"></label>
-          <label>Items (har line me ek) <textarea id="cgItems" rows="4" placeholder="Plain Kada&#10;Designer Kada"></textarea></label>
-          <div class="sw-note">HSN ${MAT_DEFAULTS[curMat].hsn_code}${MAT_DEFAULTS[curMat].karet !== '0' ? ' • Purity ' + MAT_DEFAULTS[curMat].karet : ''} apne aap lagega</div>
-        </div>`,
-      showCancelButton: true, confirmButtonText: 'Banao', cancelButtonText: 'Cancel',
-      didOpen: () => $('#cgType').trigger('focus'),
+      title: 'Item Edit', html: itemForm(f.m.name, f.g, f.item),
+      showCancelButton: true, confirmButtonText: 'Save', cancelButtonText: 'Cancel', preConfirm: readItemForm
+    }).then(r => { if (r.isConfirmed) { Object.assign(f.item, r.value); render(); toast('success', 'Item update ho gaya'); } });
+  });
+  $('#tree').on('click', '[data-del]', function () {
+    const f = find(+this.dataset.del);
+    Swal.fire({ icon: 'warning', title: `"${f.item.name}" delete kare?`, showCancelButton: true, confirmButtonText: 'Haan, delete', cancelButtonText: 'Cancel' })
+      .then(r => { if (r.isConfirmed) { f.g.items.splice(f.idx, 1); selected.delete(f.item.id); render(); toast('success', 'Item delete ho gaya'); } });
+  });
+
+  // Add New Category (naya metal)
+  $('#btnNewCat').on('click', function () {
+    Swal.fire({
+      title: 'Nayi Category',
+      html: `<div class="sw-form"><label class="full">Category / Metal ka naam <input id="fCat" placeholder="e.g. Platinum, Diamond"></label></div>`,
+      showCancelButton: true, confirmButtonText: 'Add Category', cancelButtonText: 'Cancel',
+      didOpen: () => $('#fCat').trigger('focus'),
       preConfirm: () => {
-        const type = $('#cgType').val().trim();
-        if (!type) { Swal.showValidationMessage('Type ka naam likho'); return false; }
-        const items = $('#cgItems').val().split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
-        return { type, items: items.length ? items : [`${curMat} ${type}`] };
+        const c = $('#fCat').val().trim();
+        if (!c) return Swal.showValidationMessage('Naam likho'), false;
+        if (getM(c)) return Swal.showValidationMessage('Ye category pehle se hai'), false;
+        return c;
       }
     }).then(r => {
       if (!r.isConfirmed) return;
-      const gid = curMat.toLowerCase() + '_c' + Date.now();
-      catalog[gid] = G(curMat, r.value.type, r.value.type.slice(0, 3).toUpperCase(), r.value.items);
-      setGroup(gid, true);
-      curGroup = gid;
-      renderAll();
-      toast('success', `"${r.value.type}" type ban gaya`);
+      metals.push({ name: r.value, types: [] });
+      open.add(r.value); render(); toast('success', `"${r.value}" category add ho gayi`);
     });
   });
 
-  // Bottom bar
-  $('#btnClear').on('click', () => { selected = {}; renderAll(); });
-  $('#btnCreate').on('click', () => createItems(Object.keys(selected)));
-  $('#btnView').on('click', function () {
-    const keys = Object.keys(selected);
-    if (!keys.length) { toast('info', 'Abhi kuch select nahi hai'); return; }
-    const byGroup = {};
-    keys.forEach(k => { const [gid, n] = splitKey(k); (byGroup[gid] = byGroup[gid] || []).push(n); });
-    Swal.fire({
-      title: `${keys.length} items banenge`,
-      html: `<div class="sw-sum">${Object.entries(byGroup).map(([gid, ns]) =>
-        `<div class="grp">${esc(catalog[gid].material + ' • ' + catalog[gid].jewellery_type)}</div>` + ns.map(n => `<div><span>${esc(n)}</span></div>`).join('')).join('')}</div>`,
-      showCancelButton: true, confirmButtonText: `⚡ ${keys.length} Items Banao`, cancelButtonText: 'Wapas'
-    }).then(r => { if (r.isConfirmed) createItems(keys); });
-  });
+  $('#search').on('input', render);
+  $('#btnCancel').on('click', () => { selected.clear(); render(); });
 
-  // Sab setup karo
-  $('#btnSetupAll').on('click', function () {
-    const all = [], perMat = {};
-    Object.keys(catalog).forEach(gid => ready(gid).forEach(i => {
-      all.push(key(gid, i.item_name));
-      perMat[catalog[gid].material] = (perMat[catalog[gid].material] || 0) + 1;
-    }));
-    if (!all.length) { toast('info', 'Saare items already shop me hain'); return; }
-    Swal.fire({
-      title: 'Saare ready items banaye?',
-      html: `<div class="sw-sum">${Object.entries(perMat).map(([m, n]) => `<div><span>${m}</span><b>${n}</b></div>`).join('')}
-             <div style="border-top:1px solid var(--line);padding-top:6px"><span>Total</span><b style="color:var(--orange)">${all.length} items</b></div></div>
-             <p class="sw-note" style="margin-top:10px">Shop me jo pehle se hain, wo dobara nahi banenge.</p>`,
-      showCancelButton: true, confirmButtonText: 'Haan, banao', cancelButtonText: 'Cancel'
-    }).then(r => { if (r.isConfirmed) createItems(all); });
-  });
-
-  // ================= LIST PAGE =================
-  let lMat = 'All', lFilter = 'all';
-  const fmt = t => new Date(t).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-
-  function stockRows() {
-    const logMap = {};
-    addedLog.forEach(l => { logMap[key(l.gid, l.item_name)] = l.at; });
-    const rows = [];
-    Object.keys(catalog).forEach(gid => catalog[gid].items.forEach(i => {
-      if (!i.already_have) return;
-      const g = catalog[gid];
-      rows.push({ gid, g, i, at: logMap[key(gid, i.item_name)] || 0 });
-    }));
-    return rows.sort((a, b) => b.at - a.at);   // naye upar
-  }
-
-  function renderList() {
-    const all = stockRows();
-    // Material cards
-    const cnt = m => all.filter(r => m === 'All' || r.g.material === m).length;
-    $('#lCards').html(['All', ...MATERIALS].map(m => `
-      <button class="l-card ${m === lMat ? 'active' : ''}" data-m="${m}">
-        ${m === 'All' ? '<span class="mico lg" style="--c:var(--navy)">' + svg('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>') + '</span>'
-                      : micon(m, MAT_ICON[m], true)}
-        <span><small>${m === 'All' ? 'Total Items' : m}</small><b>${cnt(m)}</b></span>
-      </button>`).join(''));
-
-    $('#lSeg button').each(function () {
-      const on = $(this).data('f') === lFilter;
-      $(this).css({ background: on ? 'var(--navy)' : 'transparent', color: on ? '#fff' : 'var(--muted)' });
+  // Add Selected Items
+  $('#btnAdd').on('click', function () {
+    if (!selected.size) return;
+    const per = {}; const payload = [];
+    selected.forEach(id => {
+      const f = find(id); if (!f) return;
+      per[f.m.name] = (per[f.m.name] || 0) + 1;
+      payload.push({ metal: f.m.name, type: f.t.name, group: f.g.name, item_name: f.item.name, sku: f.item.sku,
+        purity: f.item.purity, gross_wt: f.item.gross, net_wt: f.item.net, qty: f.item.qty });
     });
+    Swal.fire({
+      title: `${payload.length} items stock me add kare?`,
+      html: `<div class="sw-sum">${Object.entries(per).map(([m, n]) => `<div><span>${esc(m)}</span><b>${n} items</b></div>`).join('')}</div>`,
+      showCancelButton: true, confirmButtonText: 'Haan, add karo', cancelButtonText: 'Cancel'
+    }).then(r => {
+      if (!r.isConfirmed) return;
+      // ===== Yahan AJAX call lagani hai =====
+      // $.post('/stock/quick-add', { items: payload })
+      console.log('Add stock payload:', payload);
+      selected.clear(); render();
+      Swal.fire({ icon: 'success', title: 'Stock add ho gaya!', text: `${payload.length} items inventory me add ho gaye.`, confirmButtonText: 'Theek hai' });
+    });
+  });
 
-    const q = $('#lSearch').val().trim().toLowerCase();
-    const rows = all.filter(r =>
-      (lMat === 'All' || r.g.material === lMat) &&
-      (lFilter === 'all' || (lFilter === 'new' ? r.at : !r.at)) &&
-      (!q || (r.i.item_name + ' ' + r.g.jewellery_type + ' ' + r.i.tag_prefix).toLowerCase().includes(q)));
-
-    $('#lBody').html(rows.map((r, n) => `
-      <tr class="${r.at ? 'new-row' : ''}">
-        <td>${n + 1}</td>
-        <td><div class="td-item">${micon(r.g.material, typeIcon(r.g.jewellery_type))}${esc(r.i.item_name)}</div></td>
-        <td>${esc(r.g.material)}</td>
-        <td>${esc(r.g.jewellery_type)}<div style="font-size:12px;color:var(--muted)">${esc(r.g.group_name)}</div></td>
-        <td><span class="tag-pill grey">${esc(r.i.tag_prefix)}</span></td>
-        <td style="text-transform:capitalize">${esc(r.i.method)}</td>
-        <td>${esc(r.g.hsn_code)}</td>
-        <td>${r.at ? `<span class="tag-pill new">Abhi bana • ${fmt(r.at)}</span>` : '<span class="tag-pill old">Pehle se</span>'}</td>
-      </tr>`).join('') || '<tr><td colspan="8" class="empty">Koi item nahi mila.</td></tr>');
-  }
-
-  $('#lCards').on('click', '.l-card', function () { lMat = $(this).data('m'); renderList(); });
-  $('#lSeg').on('click', 'button', function () { lFilter = $(this).data('f'); renderList(); });
-  $('#lSearch').on('input', renderList);
-
-  // ================= PAGE SWITCH (#list = list page) =================
-  // Real app me LIST button seedha list route par jayega
-  function route() {
-    const isList = location.hash === '#list';
-    $('#viewSetup').toggleClass('show', !isList);
-    $('#viewList').toggleClass('show', isList);
-    if (isList) renderList(); else renderAll();
-    window.scrollTo(0, 0);
-  }
-  $(window).on('hashchange', route);
-
-  route();
+  render();
 });
 </script>
 </body>

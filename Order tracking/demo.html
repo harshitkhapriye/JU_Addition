@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Item - Compact Modern UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #f4510b;
+        --primary-hover: #d84305;
+        --primary-bg: #fff7f4;
+        --primary-border: #ffccb8;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --light-muted: #94a3b8;
+        --border: #e2e8f0;
+        --bg-input: #f8fafc;
+        --bg-page: #e2e8f0;
+        --green: #16a34a;
+        --green-hover: #15803d;
+        --blue: #2563eb;
+
+        --radius-md: 8px;
+        --radius-sm: 6px;
+        --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-page);
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: var(--ink);
+        padding: 16px;
+      }
+
+      button,
+      input,
+      select {
+        font-family: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        outline: none;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 1px;
+      }
+
+      .modal {
+        width: min(100%, 600px);
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow:
+          0 20px 30px -10px rgba(15, 23, 42, 0.15),
+          0 8px 10px -6px rgba(15, 23, 42, 0.05);
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+
+      .modal-header {
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        background: #ffffff;
+      }
+
+      .modal-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .title-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: var(--radius-sm);
+        background: var(--primary-bg);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .close {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+
+      .close:hover {
+        background: #f1f5f9;
+        color: #ef4444;
+      }
+
+      .modal-body {
+        padding: 16px 18px;
+      }
+
+      .top-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 14px;
+      }
+
+      .field {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .field label {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .required {
+        color: #ef4444;
+      }
+
+      .control {
+        width: 100%;
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg-input);
+        color: var(--ink);
+        outline: none;
+        font-size: 13px;
+        transition: var(--transition);
+      }
+
+      .control:focus {
+        background: #fff;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(244, 81, 11, 0.12);
+      }
+
+      .control::placeholder {
+        color: var(--light-muted);
+      }
+
+      .group-field {
+        display: flex;
+        gap: 6px;
+      }
+      .group-field .control {
+        min-width: 0;
+      }
+
+      .add-group {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-sm);
+        background: #1e293b;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+
+      .add-group:hover {
+        background: #0f172a;
+      }
+
+      .item-name {
+        grid-column: 1 / -1;
+      }
+
+      .accordion {
+        margin-top: 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: #fff;
+        overflow: visible;
+        transition: var(--transition);
+      }
+
+      .accordion.primary-theme {
+        border-color: var(--primary-border);
+        background: #fffdfc;
+      }
+
+      .accordion-head {
+        width: 100%;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: transparent;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: var(--radius-md);
+        transition: var(--transition);
+      }
+
+      .accordion.primary-theme .accordion-head {
+        color: var(--primary);
+      }
+      .accordion-head:hover {
+        background: rgba(0, 0, 0, 0.02);
+      }
+
+      .head-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .chevron {
+        color: var(--muted);
+        transition: transform 0.2s ease;
+      }
+
+      .accordion-head[aria-expanded="true"] .chevron {
+        transform: rotate(180deg);
+      }
+
+      .accordion-content {
+        padding: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .accordion.primary-theme .accordion-content {
+        border-top-color: #ffe5da;
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 14px;
+      }
+
+      .hsn-select {
+        position: relative;
+      }
+
+      .hsn-options {
+        display: none;
+        position: absolute;
+        z-index: 50;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        max-height: 150px;
+        overflow-y: auto;
+        padding: 4px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: #fff;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.1);
+      }
+
+      .hsn-options.open {
+        display: block;
+      }
+
+      .hsn-option {
+        width: 100%;
+        padding: 6px 10px;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--ink);
+        text-align: left;
+        font-size: 12px;
+        transition: var(--transition);
+      }
+
+      .hsn-option:hover,
+      .hsn-option.selected {
+        background: var(--primary-bg);
+        color: var(--primary);
+      }
+
+      .hsn-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .tax-row {
+        display: flex;
+      }
+
+      .tax-prefix {
+        height: 36px;
+        padding: 0 10px;
+        display: flex;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-right: none;
+        border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+        background: #f1f5f9;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .tax-row input {
+        border-radius: 0;
+        text-align: center;
+        min-width: 0;
+      }
+
+      .tax-row select {
+        width: 60px;
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        border-left: none;
+        padding: 0 4px;
+      }
+
+      .two-bottom {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .accordion.primary-theme .two-bottom {
+        border-top-color: #ffe5da;
+      }
+
+      .segmented {
+        height: 36px;
+        display: flex;
+        padding: 2px;
+        border-radius: var(--radius-sm);
+        background: #f1f5f9;
+      }
+
+      .segmented button {
+        flex: 1;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .segmented button.active {
+        background: #fff;
+        color: var(--primary);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      }
+
+      .tag-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .stock-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .sale-fields-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1.2fr;
+        gap: 8px;
+      }
+
+      .unit-input,
+      .labour-input {
+        display: flex;
+        min-width: 0;
+      }
+
+      .unit-input .control {
+        border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      }
+
+      .unit-suffix {
+        width: 30px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-left: 0;
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        background: #f1f5f9;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .labour-input .control:first-child {
+        border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      }
+      .labour-input select {
+        width: 55px;
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        border-left: none;
+        padding: 0 4px;
+      }
+
+      .footer {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .create-btn {
+        height: 40px;
+        width: 100%;
+        border-radius: var(--radius-sm);
+        background: var(--green);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: var(--transition);
+        box-shadow: 0 2px 6px rgba(22, 163, 74, 0.2);
+      }
+
+      .create-btn:hover {
+        background: var(--green-hover);
+      }
+
+      .recent {
+        height: 36px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: 1px solid #cbd5e1;
+        border-radius: var(--radius-sm);
+        background: #f8fafc;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .recent:hover {
+        background: #f1f5f9;
+      }
+
+      .notice {
+        display: none;
+        padding: 8px 10px;
+        border-radius: var(--radius-sm);
+        font-size: 12px;
+      }
+
+      .notice.show {
+        display: block;
+      }
+      .notice.error {
+        color: #dc2626;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+      }
+      .notice.success {
+        color: #16a34a;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          padding: 10px;
+        }
+        .modal-body {
+          padding: 14px;
+        }
+        .top-grid,
+        .details-grid,
+        .two-bottom,
+        .sale-fields-grid {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .stock-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="createTitle"
+    >
+      <header class="modal-header">
+        <div class="modal-title" id="createTitle">
+          <div class="title-icon">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m21 16-9 5-9-5V8l9-5 9 5zm0 0l-9-5-9 5m9 5V11" />
+            </svg>
+          </div>
+          Create Item
+        </div>
+        <button
+          class="close"
+          type="button"
+          id="closePopup"
+          aria-label="Close popup"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <form class="modal-body" id="createItemForm">
+        <div class="top-grid">
+          <div class="field">
+            <label for="metalCategory"
+              >Metal Category <span class="required">*</span></label
+            >
+            <select class="control" id="metalCategory" required>
+              <option value="Gold">Gold</option>
+              <option value="Silver">Silver</option>
+              <option value="Bullion">Bullion</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="itemGroup">Item Group</label>
+            <div class="group-field">
+              <select class="control" id="itemGroup">
+                <option value="">— Select Group —</option>
+              </select>
+              <button
+                class="add-group"
+                id="addGroup"
+                type="button"
+                aria-label="Add item group"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="field item-name">
+            <label for="itemName"
+              >Item Name <span class="required">*</span></label
+            >
+            <input
+              class="control"
+              id="itemName"
+              name="itemName"
+              placeholder="Enter item name"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Item Details -->
+        <section class="accordion primary-theme">
+          <button
+            class="accordion-head"
+            type="button"
+            aria-expanded="true"
+            aria-controls="detailsContent"
+          >
+            <span class="head-title">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect width="8" height="8" x="3" y="3" rx="1" />
+                <rect width="8" height="8" x="13" y="3" rx="1" />
+                <rect width="8" height="8" x="3" y="13" rx="1" />
+                <rect width="8" height="8" x="13" y="13" rx="1" />
+              </svg>
+              ITEM DETAILS
+            </span>
+            <svg
+              class="chevron"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          <div class="accordion-content" id="detailsContent">
+            <div class="details-grid">
+              <div class="field">
+                <label for="hsnSelectButton">HSN Code</label>
+                <div class="hsn-select">
+                  <button
+                    type="button"
+                    class="control hsn-trigger"
+                    id="hsnSelectButton"
+                    aria-expanded="false"
+                  >
+                    <span
+                      id="hsnSelectedLabel"
+                      style="color: var(--light-muted)"
+                      >Select HSN Code</span
+                    >
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+
+                  <div class="hsn-options" id="hsnOptions" role="listbox">
+                    <button
+                      class="hsn-option"
+                      type="button"
+                      data-code="7113"
+                      data-gst="3"
+                    >
+                      7113 - Gold Jewellery (3%)
+                    </button>
+                    <button
+                      class="hsn-option"
+                      type="button"
+                      data-code="7114"
+                      data-gst="3"
+                    >
+                      7114 - Silver Jewellery (3%)
+                    </button>
+                    <button
+                      class="hsn-option"
+                      type="button"
+                      data-code="7108"
+                      data-gst="3"
+                    >
+                      7108 - Bullion (3%)
+                    </button>
+                    <button
+                      class="hsn-option"
+                      type="button"
+                      data-code="710812"
+                      data-gst="3"
+                    >
+                      710812 - Gold Bars (3%)
+                    </button>
+                    <button
+                      class="hsn-option"
+                      type="button"
+                      data-code="7106"
+                      data-gst="3"
+                    >
+                      7106 - Silver Bullion (3%)
+                    </button>
+                  </div>
+                  <input type="hidden" id="hsnCode" name="hsnCode" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="gstRate">Taxation</label>
+                <div class="tax-row">
+                  <div class="tax-prefix">GST</div>
+                  <input
+                    class="control"
+                    id="gstRate"
+                    name="gstRate"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value="3"
+                    aria-label="GST value"
+                  />
+                  <select
+                    class="control"
+                    id="gstUnit"
+                    name="gstUnit"
+                    aria-label="GST unit"
+                  >
+                    <option value="%">%</option>
+                    <option value="₹">₹</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="two-bottom">
+                <div class="field">
+                  <label>Stock Method</label>
+                  <div class="segmented" id="stockMethod" role="group">
+                    <button
+                      type="button"
+                      class="active"
+                      data-value="BOTH"
+                      aria-pressed="true"
+                    >
+                      BOTH
+                    </button>
+                    <button
+                      type="button"
+                      data-value="LOOSE"
+                      aria-pressed="false"
+                    >
+                      LOOSE
+                    </button>
+                    <button type="button" data-value="TAG" aria-pressed="false">
+                      TAG
+                    </button>
+                  </div>
+                  <input
+                    type="hidden"
+                    id="stockMethodValue"
+                    name="stockMethod"
+                    value="BOTH"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="tagPrefix">Tag Settings</label>
+                  <div class="tag-inputs">
+                    <input
+                      class="control"
+                      id="tagPrefix"
+                      name="tagPrefix"
+                      placeholder="Prefix"
+                    />
+                    <input
+                      class="control"
+                      id="tagDigits"
+                      name="tagDigits"
+                      type="number"
+                      min="1"
+                      placeholder="Digits"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Optional Stock Limits -->
+        <section class="accordion">
+          <button
+            class="accordion-head"
+            type="button"
+            aria-expanded="false"
+            aria-controls="stockLimitsContent"
+          >
+            <span class="head-title">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M21 8 12 3 3 8l9 5 9-5Z" />
+                <path d="m3 12 9 5 9-5" />
+                <path d="m3 17 9 5 9-5" />
+              </svg>
+              STOCK LIMITS (OPTIONAL)
+            </span>
+            <svg
+              class="chevron"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          <div class="accordion-content" id="stockLimitsContent" hidden>
+            <div class="stock-grid">
+              <div class="field">
+                <label for="minStockGm">Min (GM)</label>
+                <input
+                  class="control"
+                  id="minStockGm"
+                  type="number"
+                  min="0"
+                  placeholder="0.00"
+                />
+              </div>
+              <div class="field">
+                <label for="maxStockGm">Max (GM)</label>
+                <input
+                  class="control"
+                  id="maxStockGm"
+                  type="number"
+                  min="0"
+                  placeholder="0.00"
+                />
+              </div>
+              <div class="field">
+                <label for="minStockPcs">Min (PCS)</label>
+                <input
+                  class="control"
+                  id="minStockPcs"
+                  type="number"
+                  min="0"
+                  placeholder="0"
+                />
+              </div>
+              <div class="field">
+                <label for="maxStockPcs">Max (PCS)</label>
+                <input
+                  class="control"
+                  id="maxStockPcs"
+                  type="number"
+                  min="0"
+                  placeholder="0"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Default Sale Settings -->
+        <section class="accordion">
+          <button
+            class="accordion-head"
+            type="button"
+            aria-expanded="false"
+            aria-controls="saleValueContent"
+          >
+            <span class="head-title">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="12" x2="12" y1="2" y2="22" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              DEFAULT SALE SETTINGS
+            </span>
+            <svg
+              class="chevron"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          <div class="accordion-content" id="saleValueContent" hidden>
+            <div class="sale-fields-grid">
+              <div class="field">
+                <label for="saleKaret">Karat</label>
+                <div class="unit-input">
+                  <input
+                    class="control"
+                    id="saleKaret"
+                    name="saleKaret"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="0"
+                  />
+                  <span class="unit-suffix">K</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="saleTunch">Tunch</label>
+                <div class="unit-input">
+                  <input
+                    class="control"
+                    id="saleTunch"
+                    name="saleTunch"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="0"
+                  />
+                  <span class="unit-suffix">%</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="saleWastage">Wastage</label>
+                <input
+                  class="control"
+                  id="saleWastage"
+                  name="saleWastage"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0"
+                />
+              </div>
+
+              <div class="field">
+                <label for="saleLabour">Labour</label>
+                <div class="labour-input">
+                  <input
+                    class="control"
+                    id="saleLabour"
+                    name="saleLabour"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Charge"
+                  />
+                  <select
+                    class="control"
+                    id="saleLabourUnit"
+                    name="saleLabourUnit"
+                    aria-label="Labour unit"
+                  >
+                    <option value="₹">₹</option>
+                    <option value="%">%</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer">
+          <div class="notice" id="formNotice" role="status"></div>
+
+          <button class="create-btn" type="submit">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Create Item
+          </button>
+
+          <button class="recent" id="recentButton" type="button">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            Recently Created Items
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <script>
+      (() => {
+        const $ = (selector) => document.querySelector(selector);
+
+        // Accordion sections
+        document.querySelectorAll(".accordion-head").forEach((button) => {
+          button.addEventListener("click", () => {
+            const expanded = button.getAttribute("aria-expanded") === "true";
+            button.setAttribute("aria-expanded", String(!expanded));
+            const panel = document.getElementById(
+              button.getAttribute("aria-controls"),
+            );
+            panel.hidden = expanded;
+          });
+        });
+
+        // HSN dropdown
+        const hsnButton = $("#hsnSelectButton");
+        const hsnOptions = $("#hsnOptions");
+
+        hsnButton.addEventListener("click", () => {
+          const open = hsnOptions.classList.toggle("open");
+          hsnButton.setAttribute("aria-expanded", String(open));
+        });
+
+        document.querySelectorAll(".hsn-option").forEach((option) => {
+          option.addEventListener("click", () => {
+            document.querySelectorAll(".hsn-option").forEach((item) => {
+              item.classList.remove("selected");
+            });
+
+            option.classList.add("selected");
+
+            $("#hsnSelectedLabel").textContent = option.textContent.trim();
+            $("#hsnSelectedLabel").style.color = "var(--ink)";
+            $("#hsnCode").value = option.dataset.code;
+            $("#gstRate").value = option.dataset.gst;
+            $("#gstUnit").value = "%";
+
+            hsnOptions.classList.remove("open");
+            hsnButton.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!event.target.closest(".hsn-select")) {
+            hsnOptions.classList.remove("open");
+            hsnButton.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        // Stock method selector
+        $("#stockMethod")
+          .querySelectorAll("button")
+          .forEach((button) => {
+            button.addEventListener("click", () => {
+              $("#stockMethod")
+                .querySelectorAll("button")
+                .forEach((item) => {
+                  const active = item === button;
+                  item.classList.toggle("active", active);
+                  item.setAttribute("aria-pressed", String(active));
+                });
+
+              $("#stockMethodValue").value = button.dataset.value;
+            });
+          });
+
+        // Add Group
+        $("#addGroup").addEventListener("click", () => {
+          const groupName = prompt("Enter item group name:");
+          if (!groupName || !groupName.trim()) return;
+
+          const value = groupName.trim();
+          const select = $("#itemGroup");
+
+          const existing = [...select.options].find(
+            (option) => option.value.toLowerCase() === value.toLowerCase(),
+          );
+
+          if (existing) {
+            select.value = existing.value;
+            return;
+          }
+
+          select.add(new Option(value, value, true, true));
+        });
+
+        // Form Submission
+        $("#createItemForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          const name = $("#itemName").value.trim();
+          const notice = $("#formNotice");
+
+          if (!name) {
+            notice.className = "notice show error";
+            notice.textContent = "Please enter an item name to continue.";
+            $("#itemName").focus();
+            return;
+          }
+
+          notice.className = "notice show success";
+          notice.textContent = "Item details validated successfully!";
+        });
+
+        // Close Popup
+        $("#closePopup").addEventListener("click", () => {
+          $(".modal").style.display = "none";
+        });
+      })();
+    </script>
+  </body>
+</html>
